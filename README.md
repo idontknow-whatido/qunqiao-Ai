@@ -155,3 +155,17 @@ https://render.com/deploy?repo=https://github.com/idontknow-whatido/qunqiao-Ai
 Render 免費方案沒有持久化磁碟，`knowledge.db`、上傳檔案與學習記錄會在重新部署後消失。若需要保留學習記錄，升級方案後把 `DB_PATH` 指向掛載磁碟（例如 `/var/data/knowledge.db`），並把 `CHAT_MESSAGE_DIR`、`DOC_UPLOAD_DIR` 指到同一個磁碟。
 
 GitHub repo 不含 `ChinaTextbookStudyFree-main/` 與 `knowledge_summary.json`，因此雲端版的課本內容會是空的；AI 對話、手寫數字、文件上傳與教師工具仍可運作。
+
+## 公開網址與自動保持運行
+
+- 公開網址：https://ict.qunqiao.stream/student
+- Windows 本機由 `scripts/keep_site_running.ps1` 監看 Flask（`127.0.0.1:8000`）與 Cloudflare Tunnel；缺少任一個就自動啟動。
+- 已建立登入時自動啟動的 Windows 排程工作：`JunqiaoAI Site Watchdog`。
+- 執行日誌寫入 `logs/`（不進 Git）。
+
+手動啟動監看程式：
+
+```powershell
+powershell -NoProfile -WindowStyle Hidden -File scripts\keep_site_running.ps1
+```
+

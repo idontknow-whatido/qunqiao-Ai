@@ -32,3 +32,6 @@ real_chinese_papers.zip
 
 # 原始 checkpoint 只保留 手寫數字/models/ 內的部署副本
 /*.ckpt
+
+# ---- 本機執行日誌 ----
+logs/

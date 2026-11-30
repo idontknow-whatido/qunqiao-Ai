@@ -108,7 +108,7 @@ python app.py
 
 ```powershell
 cloudflared --config C:\Users\user\.cloudflared\unu.yml tunnel run
-# https://ict.louhau.net/student
+# https://ict.qunqiao.stream/student
 ```
 
 ## 建立第二階段向量索引

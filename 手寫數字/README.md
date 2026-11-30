@@ -145,7 +145,7 @@ curl http://127.0.0.1:8000/api/digits/status
 - 後端測試：`python -m unittest discover -s 手寫數字/tests -p "test_*.py" -v`
   - 7 tests：checkpoint 完整匹配、MNIST smoke accuracy、白紙 fixture、
     不均勻光線 fixture、API 與本機推論一致、空圖錯誤。
-- 實際公開網站（Playwright，`https://ict.louhau.net/student`）：
+- 實際公開網站（Playwright，`https://ict.qunqiao.stream/student`）：
   - 上傳 `tests/fixtures/white_paper_7_0.jpg`（白紙黑字、中央數字 7）；
   - 網站顯示「辨識結果：7」，信心度 98.3%，模型 `base_mnist.ckpt`；
   - 擷取網站送出的同一張裁切圖，在本機用同一個 checkpoint 推論也是 7

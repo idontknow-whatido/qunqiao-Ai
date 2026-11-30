@@ -10,7 +10,7 @@
 - OCR：PaddleOCR 3.7.0 + PaddlePaddle 3.3.1（CPU，`OCR_ENABLE_MKLDNN=0`）
 - 相似題：FlagEmbedding 1.4.2 + `BAAI/bge-small-zh-v1.5`（512 維，索引 2,074 題）
 - 對話：DeepSeek `deepseek-chat`（真實 API）
-- 啟動：`EMBEDDING_ENABLED=1 python app.py`；公開網址 `https://ict.louhau.net/student`
+- 啟動：`EMBEDDING_ENABLED=1 python app.py`；公開網址 `https://ict.qunqiao.stream/student`
 
 ## 一、後端驗收（8／8 通過）
 
@@ -196,7 +196,7 @@ MAAS_TIMEOUT=120
 | C. 關鍵符號被遮住 | 回 `need_retake`，指出「2x 與 11 之間的黑色方塊遮住關鍵符號」，要求補拍完整方程式 |
 | 多題 | `q3_two_questions.png` → `need_selection`，列出兩題摘要 |
 | 公開站 API | `POST /api/snap/upload` → `POST /api/snap/solve`：HTTP 200、7.8 秒、`vision_used=true`、答案 `x = 4`、3 步 |
-| 公開站 UI | `https://ict.louhau.net/student` 選 `q1_linear.png` → 原圖下方顯示 `x = 4` 與 3 步，無 JavaScript 錯誤（截圖 `previews/real-vision-public.png`） |
+| 公開站 UI | `https://ict.qunqiao.stream/student` 選 `q1_linear.png` → 原圖下方顯示 `x = 4` 與 3 步，無 JavaScript 錯誤（截圖 `previews/real-vision-public.png`） |
 
 這證明「原圖真的送到視覺模型」且答案會隨圖片改變，不只是文字 fallback。
 
