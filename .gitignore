@@ -35,3 +35,8 @@ real_chinese_papers.zip
 
 # ---- 本機執行日誌 ----
 logs/
+
+# ---- 外部 MNIST 資料與由其衍生的本機 fixtures（不進 Git）----
+手寫數字/data/mnist/
+手寫數字/tests/fixtures/
+手寫數字/tests/screenshots/

@@ -13,7 +13,7 @@ NumPy 執行同一個 CNN。
 | **`base_mnist.ckpt`（部署）** | 10,000 | **0.9887** | 9,887 / 10,000 |
 | `final_digit.ckpt` | 10,000 | 0.9840 | 9,840 / 10,000 |
 
-- 測試集：MNIST 官方 `t10k` 圖片（`手寫數字/data/mnist/`）。
+- 測試集：MNIST 官方 `t10k` 圖片（放在 `手寫數字/data/mnist/`；**不進 Git**，請由官方來源下載）。
 - 兩者都以 `pixel/255` 正規化。實測 `(x/255-0.1307)/0.3081` 會降到
   0.8572／0.7933，`(x/255-0.5)/0.5` 只有 0.2350／0.2606，因此沒有採用。
 - 依較高的實測 accuracy 選擇 **`base_mnist.ckpt`**；`model_report.json`
@@ -26,6 +26,11 @@ NumPy 執行同一個 CNN。
 完整模型報告：`models/model_report.json`。重新評估：
 
 ```bash
+# 只下載官方 MNIST t10k 測試圖（不進 Git）
+mkdir -p 手寫數字/data/mnist
+curl -L -o 手寫數字/data/mnist/t10k-images-idx3-ubyte.gz https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz
+curl -L -o 手寫數字/data/mnist/t10k-labels-idx1-ubyte.gz https://storage.googleapis.com/cvdf-datasets/mnist/t10k-labels-idx1-ubyte.gz
+
 python 手寫數字/evaluate_models.py
 ```
 
@@ -146,7 +151,7 @@ curl http://127.0.0.1:8000/api/digits/status
   - 7 tests：checkpoint 完整匹配、MNIST smoke accuracy、白紙 fixture、
     不均勻光線 fixture、API 與本機推論一致、空圖錯誤。
 - 實際公開網站（Playwright，`https://ict.qunqiao.stream/student`）：
-  - 上傳 `tests/fixtures/white_paper_7_0.jpg`（白紙黑字、中央數字 7）；
+  - 上傳 `tests/fixtures/white_paper_7_0.jpg`（白紙黑字、中央數字 7；此 fixtures 由 MNIST 衍生，只留在本機、不進 Git）；
   - 網站顯示「辨識結果：7」，信心度 98.3%，模型 `base_mnist.ckpt`；
   - 擷取網站送出的同一張裁切圖，在本機用同一個 checkpoint 推論也是 7
     （0.983162）；
@@ -173,8 +178,8 @@ curl http://127.0.0.1:8000/api/digits/status
 │   ├── base_mnist.ckpt  ← 部署版本（原始 base_mnist(1).ckpt）
 │   ├── final_digit.ckpt
 │   └── model_report.json
-├── data/mnist/          官方 t10k 測試圖（只用於評估）
-└── tests/               unittest、白紙 fixtures、網站截圖
+├── data/mnist/          官方 t10k 測試圖（需下載；不進 Git）
+└── tests/               unittest；fixtures 與網站截圖只留在本機，不進 Git
 ```
 
 前端與整合修改：

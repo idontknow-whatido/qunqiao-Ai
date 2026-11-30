@@ -4,6 +4,8 @@ Flask + 原生 HTML/CSS/JS 的普惠 AI 教育平台，服務資源有限地區�
 文字聊天的核心集中在 [`文字聊天/`](文字聊天/)：AI 客戶端、RAG、查詢正規化、
 聯網搜尋、學生人設與 `/api/chat` 路由。
 
+本專案採用 MIT 許可證開源（詳見 LICENSE）。
+
 ## 目錄結構
 
 | 路徑 | 說明 |
@@ -136,25 +138,17 @@ python -m unittest discover -s 文字聊天/tests -p "test_*.py" -v
 
  clone 後請建立 `.env`，並依 `README` 的說明準備教材資料；沒有第三方教材時，網站仍可啟動，但課本相關內容會是空的。手寫數字的 checkpoint 已包含在 `手寫數字/models/`。
 
-## Render 部署
+## 授權與第三方資料
 
-Repo 已包含 `render.yaml`。到以下網址登入 Render 後，選擇這個 repo（`main` branch）即可建立 Blueprint：
+已盤點 Git 追蹤內容：
 
-```text
-https://render.com/deploy?repo=https://github.com/idontknow-whatido/qunqiao-Ai
-```
+- 專案程式、模板、樣式與測試：Team 585504（Project JUNQIAO AI），MIT。
+- `文件閱讀/data/real_chinese_papers/`：五篇水文論文，依 **CC BY 4.0** 使用；作者、原始 PDF 網址與授權見 `sources.csv`，`marked.pdf` 為加上標註的衍生版本。
+- `手寫數字/models/`：專案提供的手寫數字 checkpoint。
+- `手寫數字/data/mnist/` 與 `手寫數字/tests/fixtures/`：**不進 Git**；MNIST t10k 需從官方來源下載，測試 fixtures 為本機產生。
+- `ChinaTextbookStudyFree-main/`、`real_chinese_papers.zip`、`previews/`、`knowledge.db`、`.env`：不進 Git。
 
-建立時在 Render 填入：
-
-- `AI_API_KEY`：文字聊天用
-- `MAAS_BASE_URL`、`MAAS_API_KEY`、`MAAS_VISION_MODEL`：拍照解題用
-- `DEMO_STUDENT_PASSWORD`、`DEMO_TEACHER_PASSWORD`：示範帳號
-
-`SECRET_KEY` 由 Render 自動產生。其他設定已寫在 `render.yaml`。
-
-Render 免費方案沒有持久化磁碟，`knowledge.db`、上傳檔案與學習記錄會在重新部署後消失。若需要保留學習記錄，升級方案後把 `DB_PATH` 指向掛載磁碟（例如 `/var/data/knowledge.db`），並把 `CHAT_MESSAGE_DIR`、`DOC_UPLOAD_DIR` 指到同一個磁碟。
-
-GitHub repo 不含 `ChinaTextbookStudyFree-main/` 與 `knowledge_summary.json`，因此雲端版的課本內容會是空的；AI 對話、手寫數字、文件上傳與教師工具仍可運作。
+依目前盤點，Git 追蹤內容沒有夾帶未經授權的第三方素材或外部資料集；唯一納入 Git 的外部資料是上述 CC BY 4.0 論文資料，並保留來源與授權資訊。
 
 ## 公開網址與自動保持運行
 

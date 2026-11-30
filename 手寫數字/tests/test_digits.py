@@ -72,6 +72,9 @@ class DigitModelTests(unittest.TestCase):
             "white_paper_3_30.jpg": 3,
             "white_paper_8_61.jpg": 8,
         }
+        missing = [name for name in cases if not os.path.isfile(os.path.join(FIXTURES, name))]
+        if missing:
+            self.skipTest("本機 fixtures 不在 Git；缺少：%s" % ", ".join(missing))
         for filename, expected in cases.items():
             with self.subTest(filename=filename):
                 image = Image.open(os.path.join(FIXTURES, filename)).convert("L")
@@ -81,7 +84,10 @@ class DigitModelTests(unittest.TestCase):
                 self.assertGreater(result["confidence"], 0.5)
 
     def test_uneven_lighting_fixture(self):
-        image = Image.open(os.path.join(FIXTURES, "photo_like_1_2.jpg")).convert("L")
+        path = os.path.join(FIXTURES, "photo_like_1_2.jpg")
+        if not os.path.isfile(path):
+            self.skipTest("本機 fixture 不在 Git")
+        image = Image.open(path).convert("L")
         prepared = preprocess_image(image)
         result = self.model.predict(prepared["array"])
         self.assertEqual(result["prediction"], 1)
@@ -104,7 +110,10 @@ class DigitApiTests(unittest.TestCase):
         self.assertEqual(data["metrics"]["count"], 10000)
 
     def test_predict_matches_local_inference(self):
-        url = data_url(os.path.join(FIXTURES, "white_paper_7_0.jpg"))
+        path = os.path.join(FIXTURES, "white_paper_7_0.jpg")
+        if not os.path.isfile(path):
+            self.skipTest("本機 fixture 不在 Git")
+        url = data_url(path)
         response = self.client.post("/api/digits/predict", json={"image": url})
         self.assertEqual(response.status_code, 200)
         data = response.get_json()["data"]
