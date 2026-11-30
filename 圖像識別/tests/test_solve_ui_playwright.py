@@ -340,7 +340,7 @@ def main():
     )
     config.MAAS_BASE_URL = "http://127.0.0.1:%d" % maas.server_address[1]
     config.MAAS_API_PATH = "/v1/chat/completions"
-    config.MAAS_API_KEY = "ui-test-key"
+    config.MAAS_API_KEY = "test"  # 公開假測試值，不是憑證
     config.MAAS_VISION_MODEL = "ui-test-vision"
     config.MAAS_TIMEOUT = 10
 

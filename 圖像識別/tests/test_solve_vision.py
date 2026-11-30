@@ -73,7 +73,7 @@ class VisionClientTests(unittest.TestCase):
         )
         config.MAAS_BASE_URL = "https://maas.example.test"
         config.MAAS_API_PATH = "/v1/chat/completions"
-        config.MAAS_API_KEY = "test-maas-key"
+        config.MAAS_API_KEY = "test"  # 公開假測試值，不是憑證
         config.MAAS_VISION_MODEL = "test-vision-model"
         config.MAAS_TIMEOUT = 5
 
@@ -137,7 +137,7 @@ class VisionClientTests(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         call = calls[0]
         self.assertEqual(call["url"], "https://maas.example.test/v1/chat/completions")
-        self.assertEqual(call["headers"]["Authorization"], "Bearer test-maas-key")
+        self.assertEqual(call["headers"]["Authorization"], "Bearer test")
         self.assertEqual(call["headers"]["Content-Type"], "application/json")
         payload = call["json"]
         self.assertEqual(payload["model"], "test-vision-model")
@@ -341,7 +341,7 @@ class LiveHttpTests(unittest.TestCase):
         self.thread.start()
         config.MAAS_BASE_URL = "http://127.0.0.1:%d" % self.server.server_address[1]
         config.MAAS_API_PATH = "/v1/chat/completions"
-        config.MAAS_API_KEY = "live-test-key"
+        config.MAAS_API_KEY = "test"  # 公開假測試值，不是憑證
         config.MAAS_VISION_MODEL = "live-test-vision-model"
         config.MAAS_TIMEOUT = 5
 
@@ -356,7 +356,7 @@ class LiveHttpTests(unittest.TestCase):
         result = vision.solve(raw, "image/png", question_index=3)
 
         self.assertEqual(self.captured["path"], "/v1/chat/completions")
-        self.assertEqual(self.captured["auth"], "Bearer live-test-key")
+        self.assertEqual(self.captured["auth"], "Bearer test")
         payload = self.captured["payload"]
         self.assertEqual(payload["model"], "live-test-vision-model")
         user_parts = payload["messages"][1]["content"]
