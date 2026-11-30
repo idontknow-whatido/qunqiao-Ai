@@ -24,3 +24,6 @@ matplotlib>=3.8
 #   pip install -r 圖像識別/requirements-ocr.txt
 # 相似題向量（可選）：
 #   pip install -r 圖像識別/requirements-embeddings.txt
+
+# Render／正式部署的 WSGI 伺服器（本機 python app.py 不需要）
+gunicorn>=21.2

@@ -57,7 +57,10 @@ WEB_SEARCH_TIMEOUT = 12
 WEB_SEARCH_LIMIT = 5
 
 # ---- 知識庫（SQLite 單檔）----
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "knowledge.db")
+DB_PATH = os.getenv(
+    "DB_PATH",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "knowledge.db"),
+)
 
 # ---- 教材資料（開源項目 ChinaTextbookStudyFree 的 output 資料夾）----
 _ROOT = os.path.dirname(os.path.abspath(__file__))

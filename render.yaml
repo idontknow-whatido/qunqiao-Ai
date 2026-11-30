@@ -1,0 +1,46 @@
+# Render Blueprint for JunqiaoAI
+# 建立方式：https://render.com/deploy?repo=https://github.com/idontknow-whatido/qunqiao-Ai
+#
+# 這是免費方案示範：Render 免費 Web Service 沒有持久化磁碟，
+# knowledge.db、上傳檔案與學習記錄會在重新部署／執行個體重建後消失。
+# 若要保留學習記錄，請升級 Starter 並啟用 disk，將 DB_PATH 指向 /var/data/knowledge.db。
+services:
+  - type: web
+    name: junqiao-ai
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 180 --access-logfile - --error-logfile -
+    healthCheckPath: /student
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.7
+      - key: DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: AI_BASE_URL
+        value: https://api.modelarts-maas.com/openai/v1/chat/completions
+      - key: AI_MODEL
+        value: glm-5.3
+      - key: AI_API_KEY
+        sync: false
+      - key: MAAS_BASE_URL
+        sync: false
+      - key: MAAS_API_KEY
+        sync: false
+      - key: MAAS_VISION_MODEL
+        sync: false
+      - key: DEMO_STUDENT_PASSWORD
+        sync: false
+      - key: DEMO_TEACHER_PASSWORD
+        sync: false
+      - key: WEB_SEARCH_PROVIDER
+        value: duckduckgo
+      - key: OCR_ENABLED
+        value: "0"
+      - key: EMBEDDING_ENABLED
+        value: "0"

@@ -135,3 +135,23 @@ python -m unittest discover -s 文字聊天/tests -p "test_*.py" -v
 - `.env`（只提交 `.env.example`）
 
  clone 後請建立 `.env`，並依 `README` 的說明準備教材資料；沒有第三方教材時，網站仍可啟動，但課本相關內容會是空的。手寫數字的 checkpoint 已包含在 `手寫數字/models/`。
+
+## Render 部署
+
+Repo 已包含 `render.yaml`。到以下網址登入 Render 後，選擇這個 repo（`main` branch）即可建立 Blueprint：
+
+```text
+https://render.com/deploy?repo=https://github.com/idontknow-whatido/qunqiao-Ai
+```
+
+建立時在 Render 填入：
+
+- `AI_API_KEY`：文字聊天用
+- `MAAS_BASE_URL`、`MAAS_API_KEY`、`MAAS_VISION_MODEL`：拍照解題用
+- `DEMO_STUDENT_PASSWORD`、`DEMO_TEACHER_PASSWORD`：示範帳號
+
+`SECRET_KEY` 由 Render 自動產生。其他設定已寫在 `render.yaml`。
+
+Render 免費方案沒有持久化磁碟，`knowledge.db`、上傳檔案與學習記錄會在重新部署後消失。若需要保留學習記錄，升級方案後把 `DB_PATH` 指向掛載磁碟（例如 `/var/data/knowledge.db`），並把 `CHAT_MESSAGE_DIR`、`DOC_UPLOAD_DIR` 指到同一個磁碟。
+
+GitHub repo 不含 `ChinaTextbookStudyFree-main/` 與 `knowledge_summary.json`，因此雲端版的課本內容會是空的；AI 對話、手寫數字、文件上傳與教師工具仍可運作。
