@@ -1,0 +1,5 @@
+# 第一階段：PaddleOCR（已於 Python 3.13 / Windows CPU 驗證）
+paddlepaddle==3.3.1
+paddleocr==3.7.0
+Pillow>=10.0
+numpy>=1.26

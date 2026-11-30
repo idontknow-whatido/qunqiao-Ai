@@ -1,0 +1,462 @@
+{
+  "test_set": "MNIST t10k（官方測試集）",
+  "count": 10000,
+  "full_test_set": true,
+  "generated_at": "2026-11-30T12:56:36+00:00",
+  "inference": "NumPy float32；BatchNorm inference 模式（eps=1e-5）",
+  "input_preprocessing": "灰階、黑底白字、筆畫 bounding box 置中、等比例縮到 20×20 後貼到 28×28、pixel/255",
+  "training_settings_status": "推論架構、前處理與正規化由 checkpoint 形狀與實測還原；專案未提供訓練 Notebook／腳本，因此無法核對原始 transform、class mapping 與訓練資料切分。",
+  "assumption": "假設 checkpoint 未使用這批 MNIST t10k 測試圖片訓練；因訓練程式缺失，無法從程式碼完全證明。",
+  "normalizations": {
+    "base_mnist.ckpt": {
+      "unit": {
+        "accuracy": 0.9887,
+        "correct": 9887,
+        "count": 10000
+      },
+      "mnist": {
+        "accuracy": 0.8572,
+        "correct": 8572,
+        "count": 10000
+      },
+      "half": {
+        "accuracy": 0.235,
+        "correct": 2350,
+        "count": 10000
+      }
+    },
+    "final_digit.ckpt": {
+      "unit": {
+        "accuracy": 0.984,
+        "correct": 9840,
+        "count": 10000
+      },
+      "mnist": {
+        "accuracy": 0.7933,
+        "correct": 7933,
+        "count": 10000
+      },
+      "half": {
+        "accuracy": 0.2606,
+        "correct": 2606,
+        "count": 10000
+      }
+    }
+  },
+  "models": {
+    "base_mnist.ckpt": {
+      "accuracy": 0.9887,
+      "correct": 9887,
+      "count": 10000,
+      "normalization": "unit",
+      "per_class": [
+        {
+          "digit": 0,
+          "support": 980,
+          "correct": 975,
+          "recall": 0.994898
+        },
+        {
+          "digit": 1,
+          "support": 1135,
+          "correct": 1128,
+          "recall": 0.993833
+        },
+        {
+          "digit": 2,
+          "support": 1032,
+          "correct": 1021,
+          "recall": 0.989341
+        },
+        {
+          "digit": 3,
+          "support": 1010,
+          "correct": 1005,
+          "recall": 0.99505
+        },
+        {
+          "digit": 4,
+          "support": 982,
+          "correct": 977,
+          "recall": 0.994908
+        },
+        {
+          "digit": 5,
+          "support": 892,
+          "correct": 854,
+          "recall": 0.957399
+        },
+        {
+          "digit": 6,
+          "support": 958,
+          "correct": 949,
+          "recall": 0.990605
+        },
+        {
+          "digit": 7,
+          "support": 1028,
+          "correct": 1016,
+          "recall": 0.988327
+        },
+        {
+          "digit": 8,
+          "support": 974,
+          "correct": 968,
+          "recall": 0.99384
+        },
+        {
+          "digit": 9,
+          "support": 1009,
+          "correct": 994,
+          "recall": 0.985134
+        }
+      ],
+      "top_confusions": [
+        {
+          "true": 5,
+          "predicted": 3,
+          "count": 17
+        },
+        {
+          "true": 9,
+          "predicted": 4,
+          "count": 10
+        },
+        {
+          "true": 5,
+          "predicted": 8,
+          "count": 8
+        },
+        {
+          "true": 5,
+          "predicted": 6,
+          "count": 6
+        },
+        {
+          "true": 2,
+          "predicted": 7,
+          "count": 5
+        },
+        {
+          "true": 1,
+          "predicted": 3,
+          "count": 4
+        },
+        {
+          "true": 4,
+          "predicted": 9,
+          "count": 4
+        },
+        {
+          "true": 7,
+          "predicted": 2,
+          "count": 4
+        },
+        {
+          "true": 0,
+          "predicted": 6,
+          "count": 3
+        },
+        {
+          "true": 2,
+          "predicted": 0,
+          "count": 3
+        },
+        {
+          "true": 3,
+          "predicted": 8,
+          "count": 3
+        },
+        {
+          "true": 5,
+          "predicted": 0,
+          "count": 3
+        }
+      ],
+      "elapsed_sec": 25.36,
+      "verification": {
+        "ok": true,
+        "tensor_count": 14,
+        "expected_tensor_count": 14,
+        "missing": [],
+        "unexpected": [],
+        "shape_mismatch": [],
+        "non_finite": [],
+        "sha256": "23e17c3e2f6e12262d027ddb9963cd4a2d6952e5513acaa7cae8df011527b01c",
+        "bytes": 1688315,
+        "architecture": {
+          "input": [
+            1,
+            28,
+            28
+          ],
+          "conv1": [
+            32,
+            1,
+            3,
+            3
+          ],
+          "conv2": [
+            64,
+            32,
+            3,
+            3
+          ],
+          "flatten": 3136,
+          "hidden": 128,
+          "classes": 10,
+          "batch_norm_eps": 1e-05,
+          "inference_mode": true
+        },
+        "class_mapping": {
+          "0": "0",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9"
+        }
+      }
+    },
+    "final_digit.ckpt": {
+      "accuracy": 0.984,
+      "correct": 9840,
+      "count": 10000,
+      "normalization": "unit",
+      "per_class": [
+        {
+          "digit": 0,
+          "support": 980,
+          "correct": 979,
+          "recall": 0.99898
+        },
+        {
+          "digit": 1,
+          "support": 1135,
+          "correct": 1112,
+          "recall": 0.979736
+        },
+        {
+          "digit": 2,
+          "support": 1032,
+          "correct": 1015,
+          "recall": 0.983527
+        },
+        {
+          "digit": 3,
+          "support": 1010,
+          "correct": 1003,
+          "recall": 0.993069
+        },
+        {
+          "digit": 4,
+          "support": 982,
+          "correct": 974,
+          "recall": 0.991853
+        },
+        {
+          "digit": 5,
+          "support": 892,
+          "correct": 863,
+          "recall": 0.967489
+        },
+        {
+          "digit": 6,
+          "support": 958,
+          "correct": 940,
+          "recall": 0.981211
+        },
+        {
+          "digit": 7,
+          "support": 1028,
+          "correct": 998,
+          "recall": 0.970817
+        },
+        {
+          "digit": 8,
+          "support": 974,
+          "correct": 969,
+          "recall": 0.994867
+        },
+        {
+          "digit": 9,
+          "support": 1009,
+          "correct": 987,
+          "recall": 0.978196
+        }
+      ],
+      "top_confusions": [
+        {
+          "true": 7,
+          "predicted": 9,
+          "count": 16
+        },
+        {
+          "true": 1,
+          "predicted": 8,
+          "count": 14
+        },
+        {
+          "true": 5,
+          "predicted": 3,
+          "count": 14
+        },
+        {
+          "true": 6,
+          "predicted": 0,
+          "count": 11
+        },
+        {
+          "true": 2,
+          "predicted": 0,
+          "count": 10
+        },
+        {
+          "true": 9,
+          "predicted": 0,
+          "count": 9
+        },
+        {
+          "true": 9,
+          "predicted": 4,
+          "count": 9
+        },
+        {
+          "true": 7,
+          "predicted": 2,
+          "count": 7
+        },
+        {
+          "true": 3,
+          "predicted": 8,
+          "count": 6
+        },
+        {
+          "true": 5,
+          "predicted": 8,
+          "count": 6
+        },
+        {
+          "true": 1,
+          "predicted": 3,
+          "count": 5
+        },
+        {
+          "true": 2,
+          "predicted": 7,
+          "count": 5
+        }
+      ],
+      "elapsed_sec": 25.38,
+      "verification": {
+        "ok": true,
+        "tensor_count": 14,
+        "expected_tensor_count": 14,
+        "missing": [],
+        "unexpected": [],
+        "shape_mismatch": [],
+        "non_finite": [],
+        "sha256": "30b1ea3a72a0aee6ca54e88186355bec8a272acaa2f4ccfffb3dcd30deacd6e7",
+        "bytes": 1688315,
+        "architecture": {
+          "input": [
+            1,
+            28,
+            28
+          ],
+          "conv1": [
+            32,
+            1,
+            3,
+            3
+          ],
+          "conv2": [
+            64,
+            32,
+            3,
+            3
+          ],
+          "flatten": 3136,
+          "hidden": 128,
+          "classes": 10,
+          "batch_norm_eps": 1e-05,
+          "inference_mode": true
+        },
+        "class_mapping": {
+          "0": "0",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9"
+        }
+      }
+    }
+  },
+  "selected": "base_mnist.ckpt",
+  "selection_reason": "base_mnist.ckpt 的實測 accuracy 為 0.9887（9887/10000），高於 final_digit.ckpt 的 0.9840（9840/10000），因此部署 base_mnist.ckpt。",
+  "most_confused": {
+    "base_mnist.ckpt": [
+      {
+        "true": 5,
+        "predicted": 3,
+        "count": 17
+      },
+      {
+        "true": 9,
+        "predicted": 4,
+        "count": 10
+      },
+      {
+        "true": 5,
+        "predicted": 8,
+        "count": 8
+      },
+      {
+        "true": 5,
+        "predicted": 6,
+        "count": 6
+      },
+      {
+        "true": 2,
+        "predicted": 7,
+        "count": 5
+      }
+    ],
+    "final_digit.ckpt": [
+      {
+        "true": 7,
+        "predicted": 9,
+        "count": 16
+      },
+      {
+        "true": 1,
+        "predicted": 8,
+        "count": 14
+      },
+      {
+        "true": 5,
+        "predicted": 3,
+        "count": 14
+      },
+      {
+        "true": 6,
+        "predicted": 0,
+        "count": 11
+      },
+      {
+        "true": 2,
+        "predicted": 0,
+        "count": 10
+      }
+    ]
+  }
+}

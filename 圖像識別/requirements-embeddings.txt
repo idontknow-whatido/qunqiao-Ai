@@ -1,0 +1,5 @@
+# 第二階段：FlagEmbedding 語意檢索（可選）
+# 預設 EMBEDDING_ENABLED=0；安裝後設為 1 並建立索引。
+FlagEmbedding==1.4.2
+transformers==4.57.1
+torch>=2.0

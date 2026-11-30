@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block title %}Teacher · Junqiao AI{% endblock %}
+{% block role %}teacher{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1 data-i18n="teacher.title">Teacher Tools</h1>
+  <p data-i18n="teacher.subtitle">Material generation, question generation, question bank, analytics, translation, and an AI teaching assistant.</p>
+</section>
+
+<div class="tabs" role="tablist">
+  <button class="tab active" data-tab="material" role="tab" data-i18n="tab.material">AI Material Generator</button>
+  <button class="tab" data-tab="generate" role="tab" data-i18n="tab.generate">AI Question Generator</button>
+  <button class="tab" data-tab="kb" role="tab" data-i18n="tab.kb">Question Bank</button>
+  <button class="tab" data-tab="library" role="tab" data-i18n="tab.library">Material Library</button>
+  <button class="tab" data-tab="translate" role="tab" data-i18n="tab.translate">Translation</button>
+  <button class="tab" data-tab="chat" role="tab" data-i18n="tab.chat">AI Teaching Assistant</button>
+</div>
+
+<!-- 1. AI Material Generator -->
+<section class="panel active" data-panel="material">
+  <div class="tool-card">
+    <h3 data-i18n="mat.heading">Enter the conditions to generate material in one click</h3>
+    <form id="material-form" class="stack">
+      <div class="form-grid">
+        <label data-i18n="mat.subject">Subject *
+          <select id="material-subject" class="select">
+            <option value="數學" data-i18n="subject.math">Math</option><option value="科學" data-i18n="subject.science">Science</option><option value="語文" data-i18n="subject.chinese">Chinese</option><option value="英文" data-i18n="subject.english">English</option><option value="社會" data-i18n="subject.social">Social Studies</option>
+          </select>
+        </label>
+        <label data-i18n="mat.grade">Grade
+          <select id="material-grade" class="select"><option value="" data-i18n="common.any">Any</option><option value="小學" data-i18n="grade.primary">Primary</option><option value="初中" data-i18n="grade.junior">Junior High</option><option value="高中" data-i18n="grade.senior">Senior High</option></select>
+        </label>
+      </div>
+      <label data-i18n="mat.topic">Topic *
+        <input id="material-topic" class="input" placeholder="e.g. quadratic equations, photosynthesis…" data-i18n-placeholder="mat.topicPh">
+      </label>
+      <div><button class="btn btn-primary" type="submit" data-i18n="mat.generate">Generate material</button></div>
+    </form>
+  </div>
+  <p class="hint" data-i18n="mat.hint">The AI adjusts content to your localization settings and produces objectives, content, examples and exercises.</p>
+  <div id="material-result" class="material-result"></div>
+</section>
+
+<!-- 2. AI Question Generator -->
+<section class="panel" data-panel="generate">
+  <div class="tool-card">
+    <h3 data-i18n="gen.heading">Set the question conditions</h3>
+    <form id="generate-form" class="stack">
+      <div class="form-grid">
+        <label data-i18n="gen.subject">Subject
+          <select id="gen-subject" class="select">
+            <option value="數學" data-i18n="subject.math">Math</option><option value="科學" data-i18n="subject.science">Science</option><option value="語文" data-i18n="subject.chinese">Chinese</option><option value="英文" data-i18n="subject.english">English</option><option value="社會" data-i18n="subject.social">Social Studies</option>
+          </select>
+        </label>
+        <label data-i18n="gen.topicOptional">Topic (optional)<input id="gen-topic" class="input" placeholder="e.g. linear equations in one variable" data-i18n-placeholder="gen.topicPh"></label>
+        <label data-i18n="gen.grade">Grade
+          <select id="gen-grade" class="select"><option value="" data-i18n="common.any">Any</option><option value="小學" data-i18n="grade.primary">Primary</option><option value="初中" data-i18n="grade.junior">Junior High</option><option value="高中" data-i18n="grade.senior">Senior High</option></select>
+        </label>
+        <label data-i18n="gen.type">Type
+          <select id="gen-type" class="select"><option value="" data-i18n="common.any">Any</option><option value="選擇題" data-i18n="type.multipleChoice">Multiple Choice</option><option value="填充題" data-i18n="type.fillBlank">Fill in the Blank</option><option value="計算題" data-i18n="type.calculation">Calculation</option><option value="問答題" data-i18n="type.shortAnswer">Short Answer</option></select>
+        </label>
+        <label data-i18n="gen.difficulty">Difficulty
+          <select id="gen-difficulty" class="select"><option value="" data-i18n="common.any">Any</option><option value="簡單" data-i18n="difficulty.easy">Easy</option><option value="中等" data-i18n="difficulty.medium">Medium</option><option value="較難" data-i18n="difficulty.hard">Hard</option></select>
+        </label>
+        <label data-i18n="gen.count">Count
+          <select id="gen-count" class="select"><option value="1">1 question</option><option value="2">2 questions</option><option value="3">3 questions</option></select>
+        </label>
+      </div>
+      <div><button class="btn btn-primary" type="submit" data-i18n="gen.generate">Generate questions</button></div>
+    </form>
+  </div>
+  <div id="generate-result" class="result-list"></div>
+</section>
+
+<!-- 3. Question Bank -->
+<section class="panel" data-panel="kb">
+  <div class="kb-stats" id="kb-stats"></div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="add-toggle" type="button" data-i18n="kb.add">＋ Add question</button>
+  </div>
+
+  <form id="problem-form" class="card stack hidden">
+    <h3 id="problem-form-title" data-i18n="kb.addTitle">Add question</h3>
+    <input type="hidden" id="problem-id">
+    <div class="form-grid">
+      <label data-i18n="kb.subject">Subject *
+        <select id="problem-subject" class="select">
+          <option value="數學" data-i18n="subject.math">Math</option><option value="科學" data-i18n="subject.science">Science</option><option value="語文" data-i18n="subject.chinese">Chinese</option><option value="英文" data-i18n="subject.english">English</option><option value="社會" data-i18n="subject.social">Social Studies</option>
+        </select>
+      </label>
+      <label data-i18n="kb.grade">Grade
+        <select id="problem-grade" class="select"><option value="" data-i18n="common.any">Any</option><option value="小學" data-i18n="grade.primary">Primary</option><option value="初中" data-i18n="grade.junior">Junior High</option><option value="高中" data-i18n="grade.senior">Senior High</option></select>
+      </label>
+      <label data-i18n="kb.type">Type
+        <select id="problem-type" class="select"><option value="" data-i18n="common.any">Any</option><option value="選擇題" data-i18n="type.multipleChoice">Multiple Choice</option><option value="填充題" data-i18n="type.fillBlank">Fill in the Blank</option><option value="計算題" data-i18n="type.calculation">Calculation</option><option value="問答題" data-i18n="type.shortAnswer">Short Answer</option></select>
+      </label>
+      <label data-i18n="kb.difficulty">Difficulty
+        <select id="problem-difficulty" class="select"><option value="" data-i18n="common.any">Any</option><option value="簡單" data-i18n="difficulty.easy">Easy</option><option value="中等" data-i18n="difficulty.medium">Medium</option><option value="較難" data-i18n="difficulty.hard">Hard</option></select>
+      </label>
+      <label data-i18n="kb.tags">Tags (comma-separated)<input id="problem-tags" class="input" placeholder="e.g. photosynthesis, biology" data-i18n-placeholder="kb.tagsPh"></label>
+    </div>
+    <label data-i18n="kb.question">Question * <textarea id="problem-question" class="input" rows="3" placeholder="Enter the question…" data-i18n-placeholder="kb.questionPh"></textarea></label>
+    <label data-i18n="kb.answer">Answer <textarea id="problem-answer" class="input" rows="2" placeholder="Enter the standard answer…" data-i18n-placeholder="kb.answerPh"></textarea></label>
+    <label data-i18n="kb.explanation">Explanation <textarea id="problem-explanation" class="input" rows="2" placeholder="Enter an explanation (optional)…" data-i18n-placeholder="kb.explanationPh"></textarea></label>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="problem-submit" type="submit" data-i18n="common.save">Save</button>
+      <button class="btn btn-ghost" id="problem-cancel" type="button" data-i18n="common.cancel">Cancel</button>
+    </div>
+  </form>
+
+  <form class="search-bar" id="kb-form" style="margin-top:16px">
+    <input id="kb-input" class="input" placeholder="Search the question bank…" data-i18n-placeholder="kb.searchPh">
+    <select id="kb-subject" class="select">
+      <option value="all" data-i18n="common.allSubjects">All subjects</option>
+      <option value="數學" data-i18n="subject.math">Math</option><option value="科學" data-i18n="subject.science">Science</option><option value="語文" data-i18n="subject.chinese">Chinese</option><option value="英文" data-i18n="subject.english">English</option><option value="社會" data-i18n="subject.social">Social Studies</option>
+    </select>
+    <button class="btn btn-primary" type="submit" data-i18n="common.search">Search</button>
+  </form>
+  <div id="kb-results" class="result-list"></div>
+</section>
+
+<!-- 4. Material Library -->
+<section class="panel" data-panel="library">
+  <div class="btn-row">
+    <button class="btn btn-primary" id="mat-add-toggle" type="button" data-i18n="matLib.add">＋ Add material</button>
+  </div>
+
+  <form id="material-add-form" class="card stack hidden">
+    <h3 data-i18n="matLib.addTitle">Add material</h3>
+    <div class="form-grid">
+      <label data-i18n="matLib.subject">Subject *
+        <select id="mat-subject" class="select">
+          <option value="數學" data-i18n="subject.math">Math</option><option value="科學" data-i18n="subject.science">Science</option><option value="語文" data-i18n="subject.chinese">Chinese</option><option value="英文" data-i18n="subject.english">English</option><option value="社會" data-i18n="subject.social">Social Studies</option>
+        </select>
+      </label>
+      <label data-i18n="matLib.grade">Grade
+        <select id="mat-grade" class="select"><option value="" data-i18n="common.any">Any</option><option value="小學" data-i18n="grade.primary">Primary</option><option value="初中" data-i18n="grade.junior">Junior High</option><option value="高中" data-i18n="grade.senior">Senior High</option></select>
+      </label>
+      <label data-i18n="matLib.topic">Topic
+        <input id="mat-topic" class="input" placeholder="e.g. quadratic equations, photosynthesis…">
+      </label>
+    </div>
+    <label data-i18n="matLib.title">Title
+      <input id="mat-title" class="input" placeholder="e.g. Solving quadratic equations">
+    </label>
+    <label data-i18n="matLib.objectives">Objectives
+      <textarea id="mat-objectives" class="input" rows="2" placeholder="What students should be able to do after learning…"></textarea>
+    </label>
+    <label data-i18n="matLib.content">Content *
+      <textarea id="mat-content" class="input" rows="6" placeholder="The teaching content…"></textarea>
+    </label>
+    <label data-i18n="matLib.examples">Examples
+      <textarea id="mat-examples" class="input" rows="3" placeholder="Worked examples…"></textarea>
+    </label>
+    <label data-i18n="matLib.exercises">Exercises
+      <textarea id="mat-exercises" class="input" rows="3" placeholder="Practice questions…"></textarea>
+    </label>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="mat-submit" type="submit" data-i18n="common.save">Save</button>
+      <button class="btn btn-ghost" id="mat-cancel" type="button" data-i18n="common.cancel">Cancel</button>
+    </div>
+  </form>
+
+  <div id="materials-list" class="result-list"></div>
+</section>
+
+<!-- 5. Translation -->
+<section class="panel" data-panel="translate">
+  <div class="tool-card">
+    <h3 data-i18n="tr.heading">Translate materials, questions, or descriptions</h3>
+    <form id="translate-form" class="stack">
+      <label data-i18n="tr.source">Source text
+        <textarea id="translate-text" class="input" rows="4" placeholder="Paste the material, question, or description to translate…" data-i18n-placeholder="tr.sourcePh"></textarea>
+      </label>
+      <label data-i18n="tr.target">Target language
+        <select id="translate-target" class="select"></select>
+      </label>
+      <div><button class="btn btn-primary" type="submit" data-i18n="tr.translate">Translate</button></div>
+    </form>
+  </div>
+  <div id="translate-result" class="card result-box hidden"></div>
+</section>
+
+<!-- 5. AI Teaching Assistant -->
+<section class="panel" data-panel="chat">
+  <div class="chat-box">
+    <div class="chat-head">
+      <span class="chat-avatar">
+        <svg viewBox="0 0 24 24"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z" fill="currentColor"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="currentColor"/></svg>
+      </span>
+      <div class="chat-head-text">
+        <strong data-i18n="tab.chat">AI Teaching Assistant</strong>
+        <span class="chat-status"><i></i> <span data-i18n="chat.statusTeacher">Lesson planning · question design · teaching advice</span></span>
+      </div>
+    </div>
+
+    <div class="chip-row chat-chips" id="assistant-chips">
+      <button class="chip" data-prompt-key="chip.lessonPrompt" data-prompt="Please help me plan a lesson on fraction operations" data-i18n="chip.lesson">Lesson design</button>
+      <button class="chip" data-prompt-key="chip.methodsPrompt" data-prompt="How can I help students understand abstract concepts more easily?" data-i18n="chip.methods">Teaching methods</button>
+      <button class="chip" data-prompt-key="chip.materialPrompt" data-prompt="Please show the structure of a teaching handout" data-i18n="chip.material">Material creation</button>
+      <button class="chip" data-prompt-key="chip.questionDesignPrompt" data-prompt="How do I design practice questions with good discrimination?" data-i18n="chip.questionDesign">Question design</button>
+      <button class="chip" data-prompt-key="chip.problemsPrompt" data-prompt="What difficulties do students commonly face in reading comprehension?" data-i18n="chip.problems">Student problems</button>
+    </div>
+
+    <div class="chat-log" id="chat-log">
+      <div class="msg msg-ai"><span class="msg-avatar">✦</span><div class="bubble" data-i18n="chat.greetingTeacher">Hi, I'm your AI teaching assistant. I can help with lesson design, teaching methods, material creation, question design, and student learning problems.</div></div>
+    </div>
+
+    <form class="chat-input" id="chat-form" autocomplete="off">
+      <input id="chat-input" class="input chat-text" placeholder="Type your question…" data-i18n-placeholder="chat.placeholder">
+      <button class="btn btn-send" type="submit" aria-label="Send" data-i18n-aria="chat.send">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M22 2 11 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2 15 22l-4-9-9-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+  </div>
+</section>
+{% endblock %}

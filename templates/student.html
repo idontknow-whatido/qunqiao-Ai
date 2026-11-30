@@ -1,0 +1,544 @@
+{% extends "base.html" %}
+{% block title %}Student · Junqiao AI{% endblock %}
+{% block role %}student{% endblock %}
+
+{% block content %}
+<div class="student-hero">
+  <div class="hero-copy">
+    <section class="page-head">
+      <p class="page-eyebrow" data-i18n="student.eyebrow">Macau · 澳門</p>
+      <h1 data-i18n="student.title">Student Learning</h1>
+      <p data-i18n="student.subtitle">Learn with AI: ask questions, search content, practice, and track your progress.</p>
+    </section>
+  </div>
+  <div class="arch-motif" aria-hidden="true"><span></span></div>
+</div>
+
+<div class="tabs" role="tablist">
+  <button class="tab active" data-tab="assistant" role="tab" data-i18n="tab.assistant">AI Study Assistant</button>
+  <button class="tab" data-tab="textbook" role="tab" data-i18n="tab.textbook">Textbook Learning</button>
+  <button class="tab" data-tab="content" role="tab" data-i18n="tab.content">Learning Content</button>
+  <button class="tab" data-tab="practice" role="tab" data-i18n="tab.practice">Practice</button>
+</div>
+
+<!-- 1. AI Study Assistant -->
+<section class="panel active" data-panel="assistant">
+  <div class="study-layout">
+  <div class="chat-box">
+    <div class="chat-head">
+      <span class="chat-avatar">
+        <svg viewBox="0 0 24 24"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z" fill="currentColor"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="currentColor"/></svg>
+      </span>
+      <div class="chat-head-text">
+        <strong data-i18n="tab.assistant">AI Study Assistant</strong>
+        <span class="chat-status"><i></i> <span data-i18n="chat.statusStudent">Local knowledge base + web search</span></span>
+      </div>
+    </div>
+
+    <div class="chat-log" id="chat-log">
+      <div class="msg msg-ai"><span class="msg-avatar">✦</span><div class="bubble" data-i18n="chat.greetingStudent">Hi, I'm your AI study assistant. Tell me a question or a concept you don't understand, and I'll walk you through it.</div></div>
+    </div>
+
+    <!-- 文件閱讀：檔名、狀態、分析模式與移除 -->
+    <div class="doc-dock hidden" id="doc-dock" aria-live="polite">
+      <span class="doc-dock-ico" aria-hidden="true">📄</span>
+      <div class="doc-dock-main">
+        <strong id="doc-dock-name"></strong>
+        <span class="doc-dock-status" id="doc-dock-status"></span>
+      </div>
+      <select class="select doc-mode-select" id="doc-dock-mode" aria-label="Analysis mode" data-i18n-aria="doc.mode"></select>
+      <button class="btn btn-ghost btn-sm" type="button" id="doc-dock-open" data-i18n="doc.open">View annotations</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="doc-dock-remove" data-i18n="doc.remove">Remove</button>
+    </div>
+
+    <!-- 拍照上傳題目：確認上傳前只做本機預覽，不送伺服器 -->
+    <div class="attach-panel hidden" id="attach-panel" aria-live="polite">
+      <div class="attach-thumb"><img id="attach-img" alt="Question preview" data-i18n-alt="upload.previewAlt"></div>
+      <div class="attach-main">
+        <div class="attach-head">
+          <strong id="attach-name"></strong>
+          <span class="attach-status" id="attach-status"></span>
+        </div>
+        <p class="attach-hint" id="attach-hint"></p>
+        <div class="attach-actions">
+          <button class="btn btn-ghost btn-sm" id="attach-retake" type="button" data-i18n="upload.retake">Retake</button>
+          <button class="btn btn-ghost btn-sm" id="attach-change" type="button" data-i18n="upload.change">Change image</button>
+          <button class="btn btn-ghost btn-sm" id="attach-remove" type="button" data-i18n="upload.remove">Remove</button>
+          <button class="btn btn-primary btn-sm hidden" id="attach-upload" type="button" data-i18n="upload.confirm">Confirm upload</button>
+          <button class="btn btn-primary btn-sm hidden" id="attach-retry" type="button">Retry</button>
+          <button class="btn btn-primary btn-sm hidden" id="attach-view" type="button" data-i18n="upload.viewSolution">View solution</button>
+          <button class="btn btn-ghost btn-sm hidden" id="attach-edit" type="button" data-i18n="snap.viewOcr">View recognized text</button>
+          <button class="btn btn-ghost btn-sm hidden" id="attach-manual" type="button" data-i18n="snap.manual">Enter manually</button>
+        </div>
+      </div>
+    </div>
+
+    <form class="chat-input" id="chat-form" autocomplete="off">
+      <div class="img-menu hidden" id="img-menu" role="menu" aria-label="Image actions" data-i18n-aria="upload.menu">
+        <button class="img-menu-item" type="button" id="img-menu-camera" role="menuitem">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span data-i18n="upload.camera">Take photo</span>
+        </button>
+        <button class="img-menu-item" type="button" id="img-menu-gallery" role="menuitem">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M21 15l-5-5L5 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="img-menu-gallery-label" data-i18n="upload.gallery">Choose from gallery</span>
+        </button>
+        <button class="img-menu-item" type="button" id="img-menu-digit" role="menuitem">
+          <span class="digit-menu-icon" aria-hidden="true">7</span>
+          <span data-i18n="digit.menu">Recognize a handwritten digit</span>
+        </button>
+      </div>
+      <button class="icon-btn voice-btn" type="button" id="voice-btn" aria-label="Voice input" data-i18n-aria="chat.voice" aria-pressed="false">
+        <svg class="icon voice-icon" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M9 22h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button class="icon-btn" type="button" id="doc-btn" aria-label="Import a document" data-i18n-aria="doc.import">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v5h5M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" type="button" id="image-btn" aria-label="Upload a question photo" data-i18n-aria="upload.button">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M21 15l-5-5L5 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <input id="chat-input" class="input chat-text" placeholder="Type your question…" data-i18n-placeholder="chat.placeholder" aria-label="Type your question" data-i18n-aria="chat.placeholder">
+      <button class="btn btn-send" type="submit" aria-label="Send" data-i18n-aria="chat.send">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M22 2 11 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2 15 22l-4-9-9-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+    <input type="file" id="doc-input" accept=".pdf,.docx,.pptx,.xlsx" hidden>
+    <input type="file" id="camera-input" accept="image/*" capture="environment" hidden>
+    <input type="file" id="gallery-input" accept="image/jpeg,image/png,image/webp" hidden>
+    <input type="file" id="digit-camera-input" accept="image/*" capture="environment" hidden>
+    <input type="file" id="digit-file-input" accept="image/jpeg,image/png,image/webp" hidden>
+  </div>
+
+  <aside class="study-side" aria-label="AI learning records">
+    <section class="side-card learning-card">
+      <div class="side-card-head">
+        <h3 data-i18n="learn.recent">Recent AI learning</h3>
+        <button class="text-link" id="learning-open" type="button" data-i18n="learn.open">Open</button>
+      </div>
+      <div class="learning-mini-stats" id="learning-mini-stats"></div>
+      <div class="learning-mini-list" id="learning-mini-list">
+        <p class="learning-mini-empty" data-i18n="learn.loading">Loading…</p>
+      </div>
+      <button class="text-link learning-view-all" id="learning-view-all" type="button" data-i18n="learn.viewAll">View all records →</button>
+    </section>
+    <section class="side-card side-note">
+      <h3 data-i18n="learn.privacyTitle">Saved for this student</h3>
+      <p data-i18n="learn.privacy">Only your AI questions and answers are saved here. Use this panel to revisit a concept after class.</p>
+    </section>
+  </aside>
+  </div>
+</section>
+
+<!-- 2. Textbook Learning (open-source textbooks) -->
+<section class="panel" data-panel="textbook">
+  <div class="tb-head">
+    <div>
+      <h2 class="tb-head-title" data-i18n="tb.head">Learn with textbooks</h2>
+      <p class="tb-head-sub" data-i18n="tb.sub">Pick a grade → pick a textbook → read, explore knowledge points, take a quiz</p>
+    </div>
+    <span class="tb-owl" aria-hidden="true">🦉</span>
+  </div>
+
+  <!-- Step 1: grade -->
+  <h3 class="tb-step-title"><span class="tb-step-num">1</span> <span data-i18n="tb.gradeQ">Which grade are you in?</span></h3>
+  <div class="grade-grid" id="tb-grades"></div>
+
+  <!-- Step 2: textbook -->
+  <div class="tb-step hidden" id="tb-step-book">
+    <h3 class="tb-step-title"><span class="tb-step-num">2</span> <span data-i18n="tb.pickTextbook">Pick a textbook</span></h3>
+    <div class="book-grid" id="tb-books"></div>
+  </div>
+
+  <!-- Junior / Senior high: subject → knowledge points -->
+  <div class="tb-step hidden" id="tb-step-band">
+    <h3 class="tb-step-title"><span class="tb-step-num">2</span> <span data-i18n="tb.pickSubject">Pick a subject</span></h3>
+    <div class="book-grid" id="tb-band-subjects"></div>
+    <section class="tb-block hidden" id="tb-block-band-points">
+      <h4 class="tb-block-title" data-i18n="tb.knowledgePoints">💡 Knowledge points</h4>
+      <p class="hint" data-i18n="tb.kpHint">Includes common misconceptions and learning objectives.</p>
+      <div class="result-list" id="tb-band-points"></div>
+    </section>
+  </div>
+
+  <!-- Unit content -->
+  <div class="tb-step hidden" id="tb-step-detail">
+    <div class="tb-detail-head">
+      <h3 class="tb-detail-title" id="tb-detail-title"></h3>
+      <button class="btn btn-ghost btn-sm" type="button" id="tb-reset" data-i18n="tb.startOver">Start over</button>
+    </div>
+
+    <!-- Read-along (whole book) -->
+    <section class="tb-block hidden" id="tb-block-read">
+      <h4 class="tb-block-title" data-i18n="tb.readAlong">📖 Read-along</h4>
+      <p class="hint" data-i18n="tb.readHint">Tap a passage to see the text and the textbook page; every sentence can be read aloud.</p>
+      <div class="passage-grid" id="tb-passages"></div>
+      <div class="reader hidden" id="tb-reader"></div>
+    </section>
+
+    <!-- Stories (whole book) -->
+    <section class="tb-block hidden" id="tb-block-story">
+      <h4 class="tb-block-title" data-i18n="tb.stories">🌟 Stories</h4>
+      <div class="result-list" id="tb-stories"></div>
+    </section>
+
+    <!-- Unit: knowledge points and quiz -->
+    <section class="tb-block">
+      <h4 class="tb-block-title"><span class="tb-step-num">3</span> <span data-i18n="tb.chooseUnit">Choose a unit</span></h4>
+      <div class="chip-row" id="tb-units"></div>
+      <h4 class="tb-block-title" data-i18n="tb.knowledgePoints">💡 Knowledge points</h4>
+      <div id="tb-knowledge" class="result-list"></div>
+      <h4 class="tb-block-title" data-i18n="tb.unitQuiz">✏️ Unit quiz</h4>
+      <div id="tb-quiz" class="result-list"></div>
+    </section>
+  </div>
+</section>
+
+<!-- 3. Learning Content -->
+<section class="panel" data-panel="content">
+  <div class="chip-row" id="lc-subjects">
+    <button class="chip active" data-subject="all" data-i18n="common.all">All</button>
+    <button class="chip" data-subject="數學" data-i18n="subject.math">Math</button>
+    <button class="chip" data-subject="科學" data-i18n="subject.science">Science</button>
+    <button class="chip" data-subject="語文" data-i18n="subject.chinese">Chinese</button>
+    <button class="chip" data-subject="英文" data-i18n="subject.english">English</button>
+    <button class="chip" data-subject="社會" data-i18n="subject.social">Social Studies</button>
+  </div>
+  <form class="search-bar" id="lc-form">
+    <input id="lc-input" class="input" placeholder="Search materials or topics, e.g. “photosynthesis”…" data-i18n-placeholder="lc.searchPh">
+    <button class="btn btn-primary" type="submit" data-i18n="common.search">Search</button>
+  </form>
+  <p class="hint" id="lc-hint" data-i18n="lc.hint">Pick a subject to see recommended content, or type a keyword to search.</p>
+  <div id="lc-results" class="result-list"></div>
+</section>
+
+<!-- 4. Practice -->
+<section class="panel" data-panel="practice">
+  <form class="search-bar" id="practice-filter">
+    <select id="practice-subject" class="select">
+      <option value="all" data-i18n="common.allSubjects">All subjects</option>
+      <option value="數學" data-i18n="subject.math">Math</option><option value="科學" data-i18n="subject.science">Science</option><option value="語文" data-i18n="subject.chinese">Chinese</option><option value="英文" data-i18n="subject.english">English</option><option value="社會" data-i18n="subject.social">Social Studies</option>
+    </select>
+    <select id="practice-difficulty" class="select">
+      <option value="all" data-i18n="common.allDifficulty">All difficulty</option><option value="簡單" data-i18n="difficulty.easy">Easy</option><option value="中等" data-i18n="difficulty.medium">Medium</option><option value="較難" data-i18n="difficulty.hard">Hard</option>
+    </select>
+    <select id="practice-type" class="select">
+      <option value="all" data-i18n="common.allTypes">All types</option><option value="選擇題" data-i18n="type.multipleChoice">Multiple Choice</option><option value="填充題" data-i18n="type.fillBlank">Fill in the Blank</option><option value="計算題" data-i18n="type.calculation">Calculation</option><option value="問答題" data-i18n="type.shortAnswer">Short Answer</option>
+    </select>
+    <button class="btn btn-primary" type="submit" data-i18n="practice.filter">Filter questions</button>
+  </form>
+  <div id="practice-list" class="result-list"></div>
+
+  <div id="practice-panel" class="card hidden">
+    <h3 data-i18n="practice.answerHeading">Answer</h3>
+    <div id="practice-question" class="problem-question"></div>
+    <label for="practice-answer" class="field-label" data-i18n="practice.yourAnswer">Your answer</label>
+    <textarea id="practice-answer" class="input" rows="3" placeholder="Write your answer…" data-i18n-placeholder="practice.answerPh"></textarea>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="practice-submit" type="button" data-i18n="practice.submit">Submit</button>
+      <button class="btn btn-ghost" id="practice-back" type="button" data-i18n="practice.back">Back to list</button>
+    </div>
+    <div id="practice-result" class="card result-box hidden"></div>
+  </div>
+</section>
+
+<!-- 拍照搜題：預覽 → OCR → 確認題目 → 題庫結果 -->
+<div class="modal snap-modal" id="snap-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-snap-close></div>
+  <div class="modal-box snap-box" role="dialog" aria-modal="true" aria-labelledby="snap-title">
+    <div class="modal-head">
+      <h2 id="snap-title" data-i18n="snap.solve.title">Solve from a photo</h2>
+      <button class="icon-btn" id="snap-close" type="button" aria-label="Close" data-i18n-aria="snap.close">✕</button>
+    </div>
+    <p class="muted snap-sub" id="snap-sub" data-i18n="snap.solve.subtitle">Choose or take one question photo. The AI will read the original image and show the answer with steps.</p>
+
+    <div class="snap-picker" id="snap-picker">
+      <button class="snap-choose" id="snap-choose" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span data-i18n="snap.chooseImage">Choose or take a photo</span>
+      </button>
+      <p class="hint" id="snap-image-hint">JPG, PNG or WebP, up to 8 MB.</p>
+      <p class="hint snap-first-run" data-i18n="snap.ocrFirstTime">First run may take a little longer while the OCR model loads.</p>
+      <button class="btn btn-ghost btn-sm" id="snap-digit-start" type="button" data-i18n="digit.menu">Recognize a handwritten digit</button>
+      <button class="btn btn-ghost btn-sm" id="snap-manual-start" type="button" data-i18n="snap.manual">Enter the question manually</button>
+    </div>
+
+    <div class="snap-body hidden" id="snap-body">
+      <div class="snap-preview-wrap" id="snap-preview-wrap">
+        <img id="snap-preview" alt="Question preview" data-i18n-alt="snap.previewAlt">
+        <div class="btn-row snap-preview-actions">
+          <button class="btn btn-ghost btn-sm" id="snap-change" type="button" data-i18n="snap.changeImage">Change image</button>
+          <button class="btn btn-ghost btn-sm" id="snap-view-text" type="button" data-i18n="snap.viewOcr">View recognized text</button>
+          <button class="btn btn-ghost btn-sm" id="snap-cancel" type="button" data-i18n="snap.cancel">Cancel</button>
+        </div>
+      </div>
+
+      <!-- 看圖解題：原圖下方直接顯示答案與步驟 -->
+      <div class="snap-solve" id="snap-solve">
+        <div class="snap-loading hidden" id="snap-solve-loading" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="snap-solve-loading-text" data-i18n="snap.solve.loading">AI is reading the original photo…</span>
+        </div>
+
+        <div class="snap-error hidden" id="snap-solve-error" role="alert">
+          <p id="snap-solve-error-text"></p>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="snap-retry-solve" type="button" data-i18n="snap.solve.retry">Try solving again</button>
+            <button class="btn btn-ghost btn-sm" id="snap-solve-view-text" type="button" data-i18n="snap.viewOcr">View recognized text</button>
+          </div>
+        </div>
+
+        <div class="snap-solve-result hidden" id="snap-solve-result"></div>
+      </div>
+
+      <!-- OCR 與題庫工具：預設收起，保留「查看辨識文字」入口 -->
+      <div class="snap-tools hidden" id="snap-tools">
+        <div class="snap-tools-head">
+          <strong data-i18n="snap.ocrTools">Recognized text &amp; question bank</strong>
+          <span class="snap-tools-actions">
+            <button class="btn btn-ghost btn-sm hidden" id="snap-use-ocr" type="button" data-i18n="snap.useOcr">Use recognized text</button>
+            <button class="btn btn-ghost btn-sm" id="snap-back-solve" type="button" data-i18n="snap.backToSolve">Back to solution</button>
+          </span>
+        </div>
+
+        <div class="snap-loading hidden" id="snap-ocr-loading" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="snap-ocr-loading-text" data-i18n="snap.ocrLoading">Recognizing text…</span>
+        </div>
+
+        <div class="snap-error hidden" id="snap-ocr-error" role="alert">
+          <p id="snap-ocr-error-text"></p>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="snap-retry-ocr" type="button" data-i18n="snap.retryOcr">Try recognition again</button>
+            <button class="btn btn-ghost btn-sm" id="snap-manual" type="button" data-i18n="snap.manual">Enter the question manually</button>
+          </div>
+        </div>
+
+        <div class="snap-edit hidden" id="snap-edit">
+          <div class="snap-warnings" id="snap-warnings"></div>
+          <div class="snap-qlist hidden" id="snap-qlist"></div>
+          <label class="field-label" for="snap-text" data-i18n="snap.editLabel">Question text</label>
+          <textarea id="snap-text" class="input snap-text" rows="8"></textarea>
+          <p class="hint" data-i18n="snap.editHint">Check the recognized text. Fix any wrong numbers, signs, or math symbols before searching.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="snap-search" type="button" data-i18n="snap.confirmSearch">Confirm and search</button>
+            <button class="btn btn-ghost" id="snap-edit-cancel" type="button" data-i18n="snap.cancel">Cancel</button>
+          </div>
+        </div>
+
+        <div class="snap-loading hidden" id="snap-searching" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span data-i18n="snap.searching">Searching the question bank…</span>
+        </div>
+
+        <div class="snap-error hidden" id="snap-search-error" role="alert">
+          <p id="snap-search-error-text"></p>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="snap-retry-search" type="button" data-i18n="snap.retrySearch">Try search again</button>
+            <button class="btn btn-ghost btn-sm" id="snap-back-edit" type="button" data-i18n="snap.editQuestion">Edit question</button>
+          </div>
+        </div>
+
+        <div class="snap-results hidden" id="snap-results"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 手寫數字：選圖 → 框選單一數字 → 後端 checkpoint 推論 -->
+<div class="modal digit-modal" id="digit-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-digit-close></div>
+  <div class="modal-box digit-box" role="dialog" aria-modal="true" aria-labelledby="digit-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="digit-title" data-i18n="digit.title">Recognize a handwritten digit</h2>
+        <p class="muted digit-sub" data-i18n="digit.subtitle">Take or choose a photo, then drag the box so it contains exactly one handwritten digit.</p>
+      </div>
+      <button class="icon-btn" id="digit-close" type="button" aria-label="Close" data-i18n-aria="snap.close">✕</button>
+    </div>
+
+    <div class="digit-picker" id="digit-picker">
+      <div class="digit-picker-actions">
+        <button class="snap-choose digit-choose" id="digit-take" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span data-i18n="digit.takePhoto">Take a photo</span>
+        </button>
+        <button class="snap-choose digit-choose" id="digit-gallery" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M21 15l-5-5L5 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="digit.chooseImage">Choose an image</span>
+        </button>
+      </div>
+      <p class="hint" data-i18n="digit.pickerHint">For best results: one digit on white paper, dark ink, and fill the frame.</p>
+    </div>
+
+    <div class="digit-crop hidden" id="digit-crop">
+      <div class="digit-crop-layout">
+        <div class="digit-image-cell">
+          <div class="digit-image-wrap" id="digit-image-wrap">
+            <img id="digit-original" alt="Selected digit photo" data-i18n-alt="digit.previewAlt">
+            <div class="digit-crop-box" id="digit-crop-box" role="group" aria-label="Digit crop area" data-i18n-aria="digit.cropBoxAria">
+              <span class="digit-handle nw" data-handle="nw"></span>
+              <span class="digit-handle ne" data-handle="ne"></span>
+              <span class="digit-handle sw" data-handle="sw"></span>
+              <span class="digit-handle se" data-handle="se"></span>
+            </div>
+          </div>
+        </div>
+        <aside class="digit-side">
+          <span class="digit-side-label" data-i18n="digit.cropPreview">Cropped preview</span>
+          <div class="digit-preview"><img id="digit-crop-preview" alt="Cropped digit preview" data-i18n-alt="digit.cropPreview"></div>
+          <p class="digit-crop-hint" data-i18n="digit.cropHint">Drag the box or its corners. Keep only one digit inside, with a little space around it.</p>
+        </aside>
+      </div>
+
+      <div class="btn-row digit-actions">
+        <button class="btn btn-primary" id="digit-predict" type="button" data-i18n="digit.predict">Recognize</button>
+        <button class="btn btn-ghost" id="digit-reselect" type="button" data-i18n="digit.resetCrop">Reset box</button>
+        <button class="btn btn-ghost" id="digit-change" type="button" data-i18n="digit.changeImage">Change image</button>
+      </div>
+
+      <div class="digit-loading hidden" id="digit-loading" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span data-i18n="digit.recognizing">Recognizing…</span>
+      </div>
+
+      <div class="digit-error hidden" id="digit-error" role="alert">
+        <p id="digit-error-text"></p>
+        <button class="btn btn-primary btn-sm" id="digit-retry" type="button" data-i18n="digit.retry">Try again</button>
+      </div>
+    </div>
+
+    <div class="digit-result hidden" id="digit-result" aria-live="polite">
+      <div class="digit-result-head">
+        <span data-i18n="digit.resultLabel">Recognition result:</span>
+        <strong id="digit-prediction">—</strong>
+      </div>
+      <p class="digit-confidence" id="digit-confidence"></p>
+      <div class="digit-correct hidden" id="digit-correct">
+        <label for="digit-correct-select" data-i18n="digit.correctLabel">Correct result</label>
+        <select class="select" id="digit-correct-select"></select>
+        <button class="btn btn-ghost btn-sm" id="digit-correct-apply" type="button" data-i18n="digit.apply">Apply</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="digit-confirm" type="button" data-i18n="digit.confirm">Confirm</button>
+        <button class="btn btn-ghost" id="digit-modify" type="button" data-i18n="digit.modify">Modify</button>
+        <button class="btn btn-ghost" id="digit-recrop" type="button" data-i18n="digit.recrop">Select again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 學生端 AI 學習記錄 -->
+<div class="modal learning-modal" id="learning-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-learning-close></div>
+  <div class="modal-box learning-box" role="dialog" aria-modal="true" aria-labelledby="learning-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="learning-title" data-i18n="learn.title">AI Learning Records</h2>
+        <p class="muted learning-sub" data-i18n="learn.subtitle">Questions you asked, answers you received, and the days you kept learning.</p>
+      </div>
+      <button class="icon-btn" id="learning-close" type="button" aria-label="Close" data-i18n-aria="learn.close">✕</button>
+    </div>
+
+    <div class="learning-stats" id="learning-stats"></div>
+
+    <div class="chip-row learning-filters" id="learning-filters" role="group" aria-label="Filter learning records">
+      <button class="chip active" type="button" data-learn-kind="all" data-i18n="learn.all">All</button>
+      <button class="chip" type="button" data-learn-kind="chat" data-i18n="learn.chat">AI chat</button>
+      <button class="chip" type="button" data-learn-kind="image" data-i18n="learn.image">Image Q&amp;A</button>
+      <button class="chip" type="button" data-learn-kind="document" data-i18n="learn.document">Documents</button>
+      <button class="chip" type="button" data-learn-kind="photo" data-i18n="learn.photo">Photo solve</button>
+    </div>
+
+    <div class="learning-loading hidden" id="learning-loading" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span data-i18n="learn.loading">Loading…</span>
+    </div>
+
+    <div class="learning-error hidden" id="learning-error" role="alert">
+      <p id="learning-error-text"></p>
+      <button class="btn btn-primary btn-sm" id="learning-retry" type="button" data-i18n="learn.retry">Try again</button>
+    </div>
+
+    <div class="learning-list" id="learning-list"></div>
+    <div class="learning-empty hidden" id="learning-empty">
+      <strong data-i18n="learn.empty">No learning records yet</strong>
+      <p data-i18n="learn.emptyHint">Ask the AI assistant a question and it will appear here.</p>
+    </div>
+
+    <div class="learning-foot">
+      <span class="learning-privacy" data-i18n="learn.privacyShort">Only visible to this student.</span>
+      <button class="btn btn-ghost btn-sm" id="learning-refresh" type="button" data-i18n="learn.refresh">Refresh</button>
+    </div>
+  </div>
+</div>
+
+<!-- 文件閱讀：彩色標註、圖例、章節與下載 -->
+<div class="modal doc-modal" id="doc-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-doc-close></div>
+  <div class="modal-box doc-box" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+    <div class="modal-head doc-modal-head">
+      <div>
+        <h2 id="doc-modal-title" data-i18n="doc.title">Document reading</h2>
+        <p class="muted doc-sub" id="doc-modal-filename"></p>
+      </div>
+      <button class="icon-btn" id="doc-close" type="button" aria-label="Close" data-i18n-aria="doc.close">✕</button>
+    </div>
+
+    <div class="doc-toolbar">
+      <label class="doc-mode-label" for="doc-mode" data-i18n="doc.mode">Analysis mode</label>
+      <select class="select doc-mode-select" id="doc-mode"></select>
+      <span class="doc-toolbar-sep" aria-hidden="true"></span>
+      <button class="btn btn-ghost btn-sm hidden" id="doc-download-pdf" type="button" data-i18n="doc.downloadPdf">Download colored PDF</button>
+      <button class="btn btn-ghost btn-sm hidden" id="doc-download-docx" type="button" data-i18n="doc.downloadWord">Download colored Word</button>
+      <button class="btn btn-ghost btn-sm" id="doc-download-original" type="button" data-i18n="doc.downloadOriginal">Download original</button>
+      <button class="btn btn-ghost btn-sm hidden" id="doc-export-analysis" type="button" data-i18n="doc.exportAnalysis">Export analysis to Word</button>
+      <button class="btn btn-ghost btn-sm hidden" id="doc-retry" type="button" data-i18n="doc.retry">Retry analysis</button>
+      <span class="doc-toolbar-spacer"></span>
+      <span class="doc-status-pill" id="doc-modal-status"></span>
+    </div>
+
+    <div class="doc-selection hidden" id="doc-selection" aria-live="polite">
+      <div class="doc-selection-text">
+        <span class="doc-selection-label" id="doc-selection-label"></span>
+        <span id="doc-selection-body"></span>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-sm" id="doc-selection-ask" type="button" data-i18n="doc.askAI">Ask AI to explain</button>
+        <button class="btn btn-ghost btn-sm" id="doc-selection-clear" type="button" data-i18n="doc.clearSelection">Clear</button>
+      </div>
+    </div>
+
+    <p class="doc-warning hidden" id="doc-warning"></p>
+
+    <div class="doc-layout">
+      <aside class="doc-side">
+        <section class="doc-side-block">
+          <h3 data-i18n="doc.legend">Color legend</h3>
+          <p class="hint" data-i18n="doc.legendHint">Click a label to jump to the matching text.</p>
+          <div class="doc-legend" id="doc-legend"></div>
+        </section>
+        <section class="doc-side-block">
+          <h3 data-i18n="doc.sections">Sections</h3>
+          <div class="doc-sections" id="doc-sections"></div>
+        </section>
+        <section class="doc-side-block doc-side-units">
+          <h3 data-i18n="doc.annotatedText">Annotated text</h3>
+          <p class="hint" data-i18n="doc.annotatedHint">Select a sentence or chart to ask follow-up questions.</p>
+          <div class="doc-units" id="doc-units"></div>
+        </section>
+      </aside>
+      <main class="doc-main" id="doc-viewer">
+        <div class="doc-empty" id="doc-empty" data-i18n="doc.empty">Import a PDF, Word, PowerPoint or Excel file to start.</div>
+      </main>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/doc.js?v=20261201-15"></script>
+<script src="/static/js/snap.js?v=20261202-2"></script>
+<script src="/static/js/digit.js?v=20261201-17"></script>
+<script src="/static/js/learning.js?v=20261202-3"></script>
+{% endblock %}

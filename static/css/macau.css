@@ -1,0 +1,379 @@
+/* ============================================================
+   澳門街牌 × 校園 AI 學習空間
+   學生端視覺層：只在 app.css / doc.css 之後覆寫，不改既有功能。
+   ============================================================ */
+
+:root {
+  --c-bg: #faf7ef;
+  --c-bg-soft: #f3ede1;
+  --c-surface: #ffffff;
+  --c-surface-warm: #f8f2e7;
+  --c-text: #25323a;
+  --c-text-muted: #5b696f;
+  --c-blue: #214f78;
+  --c-blue-strong: #173b5b;
+  --c-blue-soft: #e7f0f7;
+  --c-blue-text: #214f78;
+  --c-border: #d9e1e8;
+  --c-border-strong: #bfd0df;
+  --c-border-warm: #e4dac6;
+  --c-control-border: #718496;
+  --c-wave-ink: #171a1a;
+  --c-sign-paper: #faf7ef;
+  --c-sign-ink: #214f78;
+  --c-sign-tile: #214f78;
+  --c-chat-bg: #ffffff;
+
+  /* 議事亭前地碎石路：縮小、降低對比，只做細分隔線。 */
+  --wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='7' viewBox='0 0 40 7'%3E%3Cpath d='M0 4.8 Q5 1.8 10 4.8 T20 4.8 T30 4.8 T40 4.8' fill='none' stroke='%23000' stroke-width='1.1'/%3E%3Cpath d='M0 2.1 Q5 -0.9 10 2.1 T20 2.1 T30 2.1 T40 2.1' fill='none' stroke='%23000' stroke-width='.9' opacity='.55'/%3E%3Ccircle cx='5' cy='6.1' r='.55' fill='%23000'/%3E%3Ccircle cx='15' cy='6.1' r='.55' fill='%23000'/%3E%3Ccircle cx='25' cy='6.1' r='.55' fill='%23000'/%3E%3Ccircle cx='35' cy='6.1' r='.55' fill='%23000'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] {
+  --c-bg: #0b171f;
+  --c-bg-soft: #12232d;
+  --c-surface: #142631;
+  --c-surface-warm: #182b37;
+  --c-text: #edf3f6;
+  --c-text-muted: #a9bac4;
+  --c-blue: #3c6ea5;
+  --c-blue-strong: #4a80bc;
+  --c-blue-soft: #1a3244;
+  --c-blue-text: #9cc3ea;
+  --c-border: #2a4050;
+  --c-border-strong: #3c5a6d;
+  --c-border-warm: #3a372c;
+  --c-control-border: #70889a;
+  --c-wave-ink: #e9e2d2;
+  --c-sign-paper: #10222e;
+  --c-sign-ink: #9cc3ea;
+  --c-sign-tile: #9cc3ea;
+  --c-chat-bg: #10212c;
+}
+
+/* ---------- 頂部碎石路分隔線 ---------- */
+.site-header::after {
+  height: 7px;
+  bottom: -7px;
+  opacity: 0.42;
+  -webkit-mask-size: 40px 7px;
+  mask-size: 40px 7px;
+}
+
+/* ---------- 學生端：澳門街牌 ---------- */
+.student-hero {
+  position: relative;
+  display: block;
+  margin: 0 0 20px;
+}
+.hero-copy { min-width: 0; }
+.student-hero .page-head { margin: 0; gap: 12px; }
+
+.student-hero .page-head h1 {
+  position: relative;
+  display: inline-block;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 14px 30px;
+  border: 3px solid var(--c-sign-ink);
+  border-radius: 3px;
+  background-color: var(--c-sign-paper);
+  box-shadow:
+    inset 0 0 0 3px var(--c-sign-paper),
+    inset 0 0 0 4.5px var(--c-sign-ink),
+    0 10px 24px rgba(23, 40, 62, 0.10);
+  color: var(--c-sign-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.045em;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  background-image:
+    conic-gradient(var(--c-sign-tile) 25%, transparent 0 50%, var(--c-sign-tile) 0 75%, transparent 0),
+    conic-gradient(var(--c-sign-tile) 25%, transparent 0 50%, var(--c-sign-tile) 0 75%, transparent 0),
+    conic-gradient(var(--c-sign-tile) 25%, transparent 0 50%, var(--c-sign-tile) 0 75%, transparent 0),
+    conic-gradient(var(--c-sign-tile) 25%, transparent 0 50%, var(--c-sign-tile) 0 75%, transparent 0);
+  background-size: 10px 10px;
+  background-position: 10px 10px, calc(100% - 20px) 10px, 10px calc(100% - 20px), calc(100% - 20px) calc(100% - 20px);
+  background-repeat: no-repeat;
+}
+.student-hero .page-head p {
+  max-width: 58ch;
+  color: var(--c-text-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- 分頁：四塊藍磚滑動指示線 ---------- */
+.tabs {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 6px 16px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto;
+  min-height: 44px;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.tab:active { transform: scale(0.98); }
+.tab-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  pointer-events: none;
+  z-index: 2;
+  transition: transform 0.2s ease;
+  will-change: transform;
+}
+.tab-indicator i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--c-blue);
+  box-shadow: 0 1px 2px rgba(23, 40, 62, 0.18);
+}
+[data-theme="dark"] .tab-indicator i { background: var(--c-blue-text); }
+
+/* ---------- 聊天：純色閱讀底、花磚星光頭像 ---------- */
+.chat-box,
+.chat-head,
+.chat-log { background: var(--c-chat-bg); }
+.chat-log { background: var(--c-chat-bg); }
+
+.chat-avatar,
+.msg-avatar {
+  position: relative;
+  border: 2px solid var(--c-sign-paper);
+  box-shadow: 0 0 0 1px var(--c-blue);
+}
+.chat-avatar::before,
+.msg-avatar::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c-blue), var(--c-blue)) left top / 9px 2px no-repeat,
+    linear-gradient(var(--c-blue), var(--c-blue)) left top / 2px 9px no-repeat,
+    linear-gradient(var(--c-blue), var(--c-blue)) right top / 9px 2px no-repeat,
+    linear-gradient(var(--c-blue), var(--c-blue)) right top / 2px 9px no-repeat,
+    linear-gradient(var(--c-blue), var(--c-blue)) left bottom / 9px 2px no-repeat,
+    linear-gradient(var(--c-blue), var(--c-blue)) left bottom / 2px 9px no-repeat,
+    linear-gradient(var(--c-blue), var(--c-blue)) right bottom / 9px 2px no-repeat,
+    linear-gradient(var(--c-blue), var(--c-blue)) right bottom / 2px 9px no-repeat;
+  opacity: 0.9;
+}
+[data-theme="dark"] .chat-avatar::before,
+[data-theme="dark"] .msg-avatar::before {
+  background:
+    linear-gradient(var(--c-blue-text), var(--c-blue-text)) left top / 9px 2px no-repeat,
+    linear-gradient(var(--c-blue-text), var(--c-blue-text)) left top / 2px 9px no-repeat,
+    linear-gradient(var(--c-blue-text), var(--c-blue-text)) right top / 9px 2px no-repeat,
+    linear-gradient(var(--c-blue-text), var(--c-blue-text)) right top / 2px 9px no-repeat,
+    linear-gradient(var(--c-blue-text), var(--c-blue-text)) left bottom / 9px 2px no-repeat,
+    linear-gradient(var(--c-blue-text), var(--c-blue-text)) left bottom / 2px 9px no-repeat,
+    linear-gradient(var(--c-blue-text), var(--c-blue-text)) right bottom / 9px 2px no-repeat,
+    linear-gradient(var(--c-blue-text), var(--c-blue-text)) right bottom / 2px 9px no-repeat;
+}
+
+.msg-user .bubble {
+  background: var(--c-blue);
+  border-color: var(--c-blue);
+  color: #fff;
+}
+.msg-user .bubble .msg-image { border: 1px solid rgba(255, 255, 255, 0.5); }
+.msg-ai .bubble { background: var(--c-surface-warm); }
+
+/* ---------- 等待回答：三塊小方磚＋正在思考 ---------- */
+.typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 10px 13px;
+}
+.typing > span {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  animation: none;
+}
+.typing-tiles { display: inline-flex; align-items: center; gap: 4px; }
+.typing-tiles i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--c-blue);
+  opacity: 0.25;
+  animation: typing-tile 1.2s ease-in-out infinite;
+}
+.typing-tiles i:nth-child(2) { animation-delay: 0.18s; }
+.typing-tiles i:nth-child(3) { animation-delay: 0.36s; }
+.typing .typing-label {
+  font-size: 0.82rem;
+  color: var(--c-text-muted);
+  white-space: nowrap;
+}
+.typing-cancel {
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--c-blue-text);
+  font: inherit;
+  font-size: 0.76rem;
+  padding: 1px 0;
+  cursor: pointer;
+}
+@keyframes typing-tile {
+  0%, 70%, 100% { opacity: 0.25; transform: translateY(0); }
+  25% { opacity: 1; transform: translateY(-2px); }
+}
+
+/* ---------- 語音：收音成功後才顯示聲波 ---------- */
+.voice-wave {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 18px;
+}
+.voice-wave i {
+  display: block;
+  width: 3px;
+  height: 8px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: voice-bar 0.75s ease-in-out infinite;
+}
+.voice-wave i:nth-child(2) { animation-delay: 0.1s; height: 14px; }
+.voice-wave i:nth-child(3) { animation-delay: 0.2s; height: 10px; }
+.voice-wave i:nth-child(4) { animation-delay: 0.3s; height: 16px; }
+#voice-btn.recording .voice-icon { display: none; }
+#voice-btn.recording .voice-wave { display: inline-flex; }
+#voice-btn.recording {
+  color: var(--c-blue-text);
+  border-color: var(--c-blue);
+  background: var(--c-blue-soft);
+}
+@keyframes voice-bar {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1); }
+}
+
+/* ---------- 按鈕回饋與手機輸入 ---------- */
+.btn, .icon-btn, .tab, .chip { touch-action: manipulation; }
+.btn:focus-visible, .icon-btn:focus-visible, .tab:focus-visible,
+.chip:focus-visible, .typing-cancel:focus-visible {
+  outline: 3px solid var(--c-blue-text);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--c-bg), 0 0 0 4px var(--c-blue-soft);
+}
+.btn:active, .icon-btn:active, .chip:active { transform: scale(0.97); }
+#chat-input, .chat-text { scroll-margin-block: 30vh; }
+
+/* ---------- 手機：街牌、分頁橫向滑動 ---------- */
+@media (max-width: 720px) {
+  .student-hero {
+    display: block;
+    margin-bottom: 14px;
+  }
+  .student-hero .page-head h1 {
+    max-width: 100%;
+    padding: 10px 16px;
+    border-width: 2px;
+    font-size: clamp(1.2rem, 5.6vw, 1.6rem);
+    letter-spacing: 0.03em;
+    box-shadow:
+      inset 0 0 0 2px var(--c-sign-paper),
+      inset 0 0 0 3px var(--c-sign-ink),
+      0 7px 16px rgba(23, 40, 62, 0.08);
+    background-size: 8px 8px;
+    background-position: 7px 7px, calc(100% - 15px) 7px, 7px calc(100% - 15px), calc(100% - 15px) calc(100% - 15px);
+  }
+  .student-hero .page-head p { max-width: 100%; font-size: 0.86rem; }
+  .tabs { padding: 4px 4px 15px; margin-bottom: 14px; gap: 4px; }
+  .tab { padding: 8px 12px; font-size: 0.84rem; }
+  .tab-indicator { bottom: 3px; }
+}
+
+@media (max-width: 420px) {
+  .chat-input { gap: 3px; padding: 8px; }
+  .chat-input .icon-btn { width: 36px; height: 38px; }
+  .btn-send { width: 40px; height: 38px; }
+  .chat-text { padding: 9px 10px; font-size: 0.88rem; }
+  .student-hero .page-head h1 { max-width: 100%; padding: 9px 13px; font-size: 1.16rem; }
+  .student-hero .page-head p { font-size: 0.82rem; }
+}
+
+/* ---------- 減少動態：直接顯示最終狀態，保留文字 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .typing-tiles i { opacity: 0.75 !important; transform: none !important; }
+  .voice-wave i { animation: none !important; transform: none !important; }
+  .tab-indicator { transition: none !important; }
+}
+
+/* ---------- 全域生成中提示：小滾輪 ---------- */
+.ai-busy {
+  position: fixed;
+  top: calc(var(--header-h) + 14px);
+  left: 50%;
+  z-index: 260;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: min(90vw, 420px);
+  padding: 8px 14px;
+  border: 1px solid var(--c-border-strong);
+  border-radius: 999px;
+  background: var(--c-surface);
+  color: var(--c-text);
+  box-shadow: var(--shadow-md);
+  font-size: 0.84rem;
+  font-weight: 600;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  pointer-events: none;
+}
+.ai-busy.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.ai-busy .spinner { width: 18px; height: 18px; border-width: 2.5px; }
+.spinner-sm {
+  width: 14px;
+  height: 14px;
+  border-width: 2px;
+}
+.typing .spinner-sm { flex: none; margin-right: -2px; }
+[data-theme="dark"] .ai-busy { background: var(--c-surface); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-busy .spinner,
+  .typing .spinner-sm {
+    animation: none !important;
+    border-top-color: var(--c-blue-text);
+  }
+}

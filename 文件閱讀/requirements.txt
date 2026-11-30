@@ -1,0 +1,7 @@
+# 文件閱讀：PDF／Word／PowerPoint／Excel 分析與標註
+scikit-learn>=1.4
+joblib>=1.3
+PyMuPDF>=1.24
+python-pptx>=0.6.23
+openpyxl>=3.1
+# python-docx、Pillow 已列在專案根目錄 requirements.txt

@@ -1,0 +1,26 @@
+flask>=3.0
+requests>=2.31
+python-docx>=1.1
+opencc-python-reimplemented>=0.1.7
+python-dotenv>=1.0
+# 上傳圖片驗證（尺寸／EXIF 轉正）需要 Pillow；即使不安裝 OCR 也需要。
+Pillow>=10.0
+# 手寫數字 checkpoint 以 NumPy 直接推論（不需要 MindSpore／PyTorch）。
+numpy>=1.26
+
+# 文件閱讀（PDF／Word／PowerPoint／Excel）
+scikit-learn>=1.4
+joblib>=1.3
+PyMuPDF>=1.24
+python-pptx>=0.6.23
+openpyxl>=3.1
+
+# AI 回答匯出 Word：LaTeX → MathML → OMML（可編輯公式）；失敗時用 matplotlib 產生公式圖片
+latex2mathml>=3.77
+mathml2omml==0.0.2
+matplotlib>=3.8
+
+# 拍照上傳題目（可選，較重）：
+#   pip install -r 圖像識別/requirements-ocr.txt
+# 相似題向量（可選）：
+#   pip install -r 圖像識別/requirements-embeddings.txt

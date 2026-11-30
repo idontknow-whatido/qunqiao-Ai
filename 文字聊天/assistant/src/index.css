@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/* AI 思考中的三點跳動動畫 */
+@keyframes typing {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+.typing-dot { animation: typing 1.2s infinite ease-in-out; }
+
+/* 平滑捲動 */
+html { scroll-behavior: smooth; }

@@ -1,0 +1,109 @@
+{
+  "ran_at": "2026-11-18T22:40:20",
+  "base": "http://127.0.0.1:8000",
+  "with_ai": true,
+  "ocr_status": {
+    "device": "cpu",
+    "enabled": true,
+    "error": null,
+    "installed": true,
+    "lang": "ch",
+    "max_image_mb": 8.0,
+    "ready": false
+  },
+  "results": [
+    {
+      "item": "1. 題庫內原題可找到並取得解析",
+      "passed": true,
+      "detail": "OCR 12.8s，搜尋 0.9s，status=found，id=3",
+      "data": {
+        "ocr_text": "解一元一次方程式:2x + 3 = 11,求 x。",
+        "original": {
+          "answer": "x = 4",
+          "difficulty": "簡單",
+          "explanation": "兩邊先減 3 得 2x = 8，再除以 2 得 x = 4。",
+          "grade": "初中",
+          "id": 3,
+          "knowledge_point": "方程式",
+          "options": [],
+          "question": "解一元一次方程式:2x + 3 = 11,求 x。",
+          "reason": "exact",
+          "same_numbers": true,
+          "score": 1.0,
+          "stem": "解一元一次方程式:2x + 3 = 11,求 x。",
+          "subject": "數學",
+          "tags": "方程式,一元一次,代數",
+          "type": "計算題"
+        }
+      }
+    },
+    {
+      "item": "2. OCR 誤讀後修正，使用修正文字搜尋",
+      "passed": true,
+      "detail": "誤讀版 status=not_found／原題=None；修正版 status=found／原題=3",
+      "data": {
+        "misread": "解一元一次方程式:2x + 8 = 11,求 x。",
+        "misread_status": "not_found"
+      }
+    },
+    {
+      "item": "3. 數字／正負號／選項不同不算原題",
+      "passed": true,
+      "detail": "2x+5=not_found、2x-3=not_found、同選項=found、改選項=ambiguous",
+      "data": {
+        "diff_option_status": "ambiguous",
+        "diff_option_warnings": [
+          "options_unverified"
+        ]
+      }
+    },
+    {
+      "item": "4. 題庫外未命中、AI 講解、同題追問",
+      "passed": true,
+      "detail": "status=not_found；第一次 269 字、追問 379 字，notice=qbank_miss",
+      "data": {
+        "ocr_text": "計算17×23+45÷9的值,並四捨五入到小數第二位。",
+        "ai": {
+          "reply1": "題庫未命中，以下由 AI 講解。\n\n這道題其實就是一個「先乘除、後加減」的順序問題，再順手做一次四捨五入。你看：\n\n17×23 先算，17×20=340，17×3=51，加起來是 391。\n\n45÷9 就是 5，因為 9×5=45。\n\n所以整個式子變成 391+5=396。\n\n396 本身就是整數，寫成小數是 396.00，四捨五入到小數第二位還是 396.00。\n\n順帶提醒一下，四捨五入到小數第二位，就是看小數第三位那個數字：小於 5 就捨去，等於或大於 5 就進一。這裡小數第三位是 0，所以不用進位。\n\n答案就是 396.00。",
+          "reply2": "題庫未命中，以下由 AI 講解。\n\n先看這道題：17×23 + 45÷9。它其實像一個小流程圖——先各自算出兩塊，再合起來。乘法和除法是同一層級的運算，會先做；加減法後做。所以我們先算 17×23 和 45÷9。\n\n你看，17×23 可以拆成 17×20 + 17×3 = 340 + 51 = 391。45÷9 就是 5。這樣一來，式子變成 391 + 5 = 396。\n\n396 是整數，寫成小數第二位就是 396.00。\n\n至於你問的「為甚麼要先把乘法做完」，關鍵在於運算順序的約定：乘除比加減「黏得更緊」。打個比方，17×23 像一個整體，就像「17 籃、每籃 23 顆」，你要先知道總共幾顆，才能再跟後面的 5 顆相加。如果先做加法，變成 (17×23 + 45)÷9 就完全是另一題了。所以先乘除、後加減，是為了讓式子只有一種讀法，不會各算各的。"
+        }
+      }
+    },
+    {
+      "item": "5. 一張圖兩道題，可指定第二題",
+      "passed": true,
+      "detail": "切出 2 題；第二題搜尋 status=ambiguous，候選=[4]",
+      "data": {
+        "questions": [
+          "1. 解一元一次方程式:2x + 3 = 11,求 x。",
+          "2. 圓的半徑 r=3(π3.14),求圓面積。"
+        ]
+      }
+    },
+    {
+      "item": "6. 模糊／失敗／修正後可重試或手動輸入",
+      "passed": true,
+      "detail": "模糊 warnings=['low_confidence', 'math_symbols', 'no_numbering']；修正後 id=3；壞檔 HTTP 400 code=image_empty",
+      "data": {
+        "blurry_text": "< <<< — <"
+      }
+    },
+    {
+      "item": "7. FlagEmbedding 相似題（可選）",
+      "passed": true,
+      "detail": "status=not_found，相似題 5 題",
+      "data": {
+        "embedding": {
+          "config_flag": true,
+          "enabled": true,
+          "env_value": "1",
+          "error": null,
+          "indexed": 2074,
+          "installed": true,
+          "model": "BAAI/bge-small-zh-v1.5",
+          "ready": true
+        }
+      }
+    }
+  ]
+}

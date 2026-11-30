@@ -1,0 +1,239 @@
+{
+  "ran_at": "2026-11-28T11:28:25",
+  "mock_maas": true,
+  "mock_ocr": true,
+  "checks": [
+    {
+      "label": "選圖後立即顯示原圖預覽",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "顯示『答案』區塊",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "顯示『解題步驟』區塊",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "選擇題顯示所選選項",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "答案欄顯示模型給的選項答案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "顯示解題理由",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "每張圖只送一次 solve 請求",
+      "ok": true,
+      "detail": "solve=1"
+    },
+    {
+      "label": "送給 MaaS 的是該張原圖",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "題庫未命中時標示 AI 生成",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "『查看辨識文字』仍可看到 OCR 文字",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "第一張圖表題顯示答案 17",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "兩張圖表題各自送出請求",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "每次請求帶的是當次原圖",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "答案隨圖片改變（第二次顯示 23）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "圖表題顯示用到的數值／刻度",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "模糊圖指出需要補拍的位置",
+      "ok": true,
+      "detail": "看圖解題結果\n華為雲 MaaS · 看圖\n需要補拍\n缺少的資訊：\n圖片中的二次函數頂點座標與 y 軸刻度模糊，請補拍完整的座標平面。\n題庫原有答案（資料庫紀錄）\n解一元一次方程式:2x + 3 = 11,求 x。\n題庫答案：x = 4\n題庫"
+    },
+    {
+      "label": "需要補拍時不硬給 AI 答案（題庫既有資料另計）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "多題時顯示選題清單",
+      "ok": true,
+      "detail": "items=2"
+    },
+    {
+      "label": "選第 2 題後帶 question_index=2",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "label": "選題重送仍是同一張原圖",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "題庫命中標籤清楚標示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "AI 答案顯示在 AI 答案區塊",
+      "ok": true,
+      "detail": "x = 4（AI 看圖）"
+    },
+    {
+      "label": "題庫原有答案獨立顯示，且不混入 AI 解說",
+      "ok": true,
+      "detail": "題庫原有答案（資料庫紀錄）\n解一元一次方程式:2x + 3 = 11,求 x。\n題庫答案：x = 4\n題庫解析：兩邊先減 3 得 2x = 8，再除以 2 得 x = 4。"
+    },
+    {
+      "label": "手動修正後仍可搜題",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "重開後保留修正後的 OCR 文字",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "重開後保留題庫搜尋結果",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "MaaS 失敗時明確顯示原因",
+      "ok": true,
+      "detail": "華為雲 MaaS 驗證失敗，請管理員檢查後端的 API Key。\n\n重新看圖解題\n查看辨識文字"
+    },
+    {
+      "label": "失敗時不出現任何答案卡片",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "重試期間顯示處理中狀態",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "連按兩次重試只送出一次請求",
+      "ok": true,
+      "detail": "before=1 after=2"
+    },
+    {
+      "label": "重試成功後顯示真實看圖答案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "晚到的 OCR 不覆蓋手動輸入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "手動模式提供『改用辨識文字』",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "可切換回 OCR 辨識文字",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "原有文字聊天仍可使用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "流程沒有 JavaScript 錯誤",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "maas_requests": [
+    {
+      "digest": "35fe2efefd7e32413dc5151b04be9dda6b9e847e166dd2f331d15070b372a462",
+      "question_index": null,
+      "model": "ui-test-vision"
+    },
+    {
+      "digest": "978ce395fc791b9f836276648d7c6d6b91210c9b45c69de2d3c15c403e5d7bd3",
+      "question_index": null,
+      "model": "ui-test-vision"
+    },
+    {
+      "digest": "4d18f6a7cc73206f0b00253235521951ff6049110811f3736c3875a16e2f19e1",
+      "question_index": null,
+      "model": "ui-test-vision"
+    },
+    {
+      "digest": "1ae4887cb37863f60f9e9ca0edfc8a86b6c25c74f92a819b9dd2539836e9b434",
+      "question_index": null,
+      "model": "ui-test-vision"
+    },
+    {
+      "digest": "6a2b6d47add3b40d9c3bf3109479f52d0b827e128c7ba7123853219f54fd1569",
+      "question_index": null,
+      "model": "ui-test-vision"
+    },
+    {
+      "digest": "6a2b6d47add3b40d9c3bf3109479f52d0b827e128c7ba7123853219f54fd1569",
+      "question_index": 2,
+      "model": "ui-test-vision"
+    },
+    {
+      "digest": "1e92f70fa71354f17283310da7c11f15572f2b6610d4674c88684f8a59d38706",
+      "question_index": null,
+      "model": "ui-test-vision"
+    },
+    {
+      "digest": "33f9dc77878704eb0295edf1df369029ba90a885f4e3046716e2b5cba7298664",
+      "question_index": null,
+      "model": "ui-test-vision"
+    },
+    {
+      "digest": "33f9dc77878704eb0295edf1df369029ba90a885f4e3046716e2b5cba7298664",
+      "question_index": null,
+      "model": "ui-test-vision"
+    },
+    {
+      "digest": "8b5aefc92f079cf34e11961abb02e15f4b5cba0f74ebcaa1181ac662278b1a53",
+      "question_index": null,
+      "model": "ui-test-vision"
+    }
+  ]
+}

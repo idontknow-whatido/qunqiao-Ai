@@ -1,0 +1,120 @@
+{
+  "ran_at": "2026-11-18T22:58:30",
+  "base": "http://127.0.0.1:8000",
+  "with_ai": false,
+  "ocr_status": {
+    "device": "cpu",
+    "enabled": true,
+    "error": null,
+    "installed": true,
+    "lang": "ch",
+    "max_image_mb": 8.0,
+    "ready": false
+  },
+  "results": [
+    {
+      "item": "1. 題庫內原題可找到並取得解析",
+      "passed": true,
+      "detail": "OCR 27.6s，搜尋 1.0s，status=found，id=3",
+      "data": {
+        "ocr_text": "解一元一次方程式:2x + 3 = 11,求 x。",
+        "original": {
+          "answer": "x = 4",
+          "difficulty": "簡單",
+          "explanation": "兩邊先減 3 得 2x = 8，再除以 2 得 x = 4。",
+          "grade": "初中",
+          "id": 3,
+          "knowledge_point": "方程式",
+          "options": [],
+          "question": "解一元一次方程式:2x + 3 = 11,求 x。",
+          "reason": "exact",
+          "same_numbers": true,
+          "score": 1.0,
+          "stem": "解一元一次方程式:2x + 3 = 11,求 x。",
+          "subject": "數學",
+          "tags": "方程式,一元一次,代數",
+          "type": "計算題"
+        }
+      }
+    },
+    {
+      "item": "2. OCR 誤讀後修正，使用修正文字搜尋",
+      "passed": true,
+      "detail": "誤讀版 status=not_found／原題=None；修正版 status=found／原題=3",
+      "data": {
+        "misread": "解一元一次方程式:2x + 8 = 11,求 x。",
+        "misread_status": "not_found"
+      }
+    },
+    {
+      "item": "3. 數字／正負號／選項不同不算原題",
+      "passed": true,
+      "detail": "2x+5=not_found、2x-3=not_found、同選項=found、改選項=ambiguous",
+      "data": {
+        "diff_option_status": "ambiguous",
+        "diff_option_warnings": [
+          "options_unverified"
+        ]
+      }
+    },
+    {
+      "item": "4. 題庫外未命中、AI 講解、同題追問",
+      "passed": true,
+      "detail": "status=not_found；未呼叫（加 --with-ai 啟用）",
+      "data": {
+        "ocr_text": "計算17×23+45÷9的值,並四捨五入到小數第二位。",
+        "ai": null
+      }
+    },
+    {
+      "item": "5. 一張圖兩道題，可指定第二題",
+      "passed": true,
+      "detail": "切出 2 題；第二題搜尋 status=ambiguous，候選=[4]",
+      "data": {
+        "questions": [
+          "1. 解一元一次方程式:2x + 3 = 11,求 x。",
+          "2. 圓的半徑 r=3(π3.14),求圓面積。"
+        ]
+      }
+    },
+    {
+      "item": "6. 模糊／失敗／修正後可重試或手動輸入",
+      "passed": true,
+      "detail": "模糊 warnings=['low_confidence', 'math_symbols', 'no_numbering']；修正後 id=3；壞檔 HTTP 400 code=image_empty",
+      "data": {
+        "blurry_text": "< <<< — <"
+      }
+    },
+    {
+      "item": "7. FlagEmbedding 相似題（可選）",
+      "passed": true,
+      "detail": "status=not_found，相似題 5 題",
+      "data": {
+        "embedding": {
+          "enabled": true,
+          "error": null,
+          "indexed": 2074,
+          "installed": true,
+          "model": "BAAI/bge-small-zh-v1.5",
+          "ready": false
+        }
+      }
+    },
+    {
+      "item": "8. 確認上傳端點與 EXIF 方向",
+      "passed": true,
+      "detail": "upload_id OCR 原題=3；刪除=True；旋轉圖 800×1200 → OCR=ok",
+      "data": {
+        "rotated": {
+          "filename": "question.jpg",
+          "format": "JPEG",
+          "height": 1200,
+          "size": 25194,
+          "upload_id": "b0a87c046a944c4c9afc1efbdd7eb35e",
+          "width": 800
+        },
+        "text": "解一元一次方程式:2x + 3 = 11,求 x。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Teacher Account · Junqiao AI{% endblock %}
+{% block role %}teacher{% endblock %}
+
+{% block content %}
+<div class="login-grid">
+<div class="login-hero">
+  <section class="page-head">
+    <p class="page-eyebrow" data-i18n="auth.eyebrow">Teacher space · 教師空間</p>
+    <h1 data-i18n="auth.title">Teacher account</h1>
+    <p data-i18n="auth.subtitle">Log in or register to access teacher tools.</p>
+  </section>
+  <div class="arch-motif" aria-hidden="true"><span></span></div>
+</div>
+
+<div class="auth-card">
+  <div class="auth-tabs" role="tablist">
+    <button class="auth-tab active" type="button" data-auth-tab="login" data-i18n="auth.login">Log in</button>
+    <button class="auth-tab" type="button" data-auth-tab="register" data-i18n="auth.register">Register</button>
+  </div>
+
+  <form id="login-form" class="stack auth-panel active" data-auth-panel="login" autocomplete="off">
+    <label data-i18n="auth.username">Username
+      <input id="login-username" class="input" name="username" autocomplete="username">
+    </label>
+    <label data-i18n="auth.password">Password
+      <input id="login-password" class="input" name="password" type="password" autocomplete="current-password">
+    </label>
+    <p class="auth-error hidden" data-auth-error="login" role="alert"></p>
+    <div><button class="btn btn-primary" id="login-submit" type="submit" data-i18n="auth.login">Log in</button></div>
+  </form>
+
+  <form id="register-form" class="stack auth-panel" data-auth-panel="register" autocomplete="off">
+    <label data-i18n="auth.username">Username
+      <input id="reg-username" class="input" name="username" autocomplete="username">
+    </label>
+    <label data-i18n="auth.name">Display name (optional)
+      <input id="reg-name" class="input" name="display_name" placeholder="e.g. 王老師">
+    </label>
+    <label data-i18n="auth.password">Password
+      <input id="reg-password" class="input" name="password" type="password" autocomplete="new-password">
+    </label>
+    <p class="auth-error hidden" data-auth-error="register" role="alert"></p>
+    <div><button class="btn btn-primary" id="register-submit" type="submit" data-i18n="auth.register">Register</button></div>
+  </form>
+</div>
+</div>
+{% endblock %}
