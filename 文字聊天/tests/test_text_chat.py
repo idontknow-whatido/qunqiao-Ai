@@ -14,8 +14,8 @@ sys.path.insert(0, ROOT)
 
 import app as flask_app  # noqa: E402
 import seed_data  # noqa: E402
-from 文字聊天 import persona, query, rag  # noqa: E402
-from 文字聊天 import routes as chat_routes  # noqa: E402
+from 文字聊天 import persona, query  # noqa: E402
+from 文字聊天 import function_calling, routes as chat_routes  # noqa: E402
 from 文字聊天.context import chat_context_block  # noqa: E402
 
 
@@ -28,17 +28,18 @@ class TextChatPackageTests(unittest.TestCase):
         self.assertIn("/api/chat", rules)
         self.assertEqual(flask_app.app.blueprints.get("text_chat").name, "text_chat")
 
-    def test_chat_route_uses_packaged_rag(self):
-        def fake_ask(*args, **kwargs):
+    def test_chat_route_uses_packaged_function_calling(self):
+        def fake_answer(*args, **kwargs):
             return {
                 "reply": "套件路由回覆",
                 "sources": [],
                 "used_knowledge": False,
                 "knowledge_count": 0,
                 "used_web_search": False,
+                "tool_trace": [],
             }
 
-        with mock.patch.object(rag, "ask", fake_ask):
+        with mock.patch.object(function_calling, "answer", fake_answer):
             res = self.client.post("/api/chat", json={"message": "你好", "role": "student"})
         self.assertEqual(res.status_code, 200)
         body = res.get_json()
@@ -84,17 +85,18 @@ class TextChatPackageTests(unittest.TestCase):
     def test_text_chat_system_prompt_requires_structured_reply(self):
         seen = {}
 
-        def fake_ask(search_query, system_base, **kwargs):
-            seen["system_base"] = system_base
+        def fake_answer(*args, **kwargs):
+            seen["system_base"] = kwargs.get("system_base", "")
             return {
                 "reply": "結構化回覆",
                 "sources": [],
                 "used_knowledge": False,
                 "knowledge_count": 0,
                 "used_web_search": False,
+                "tool_trace": [],
             }
 
-        with mock.patch.object(rag, "ask", fake_ask):
+        with mock.patch.object(function_calling, "answer", fake_answer):
             res = self.client.post("/api/chat", json={"message": "解釋光合作用", "role": "student"})
         self.assertEqual(res.status_code, 200)
         self.assertIn("結構化純文字", seen["system_base"])

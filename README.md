@@ -138,6 +138,17 @@ python -m unittest discover -s 文字聊天/tests -p "test_*.py" -v
 
  clone 後請建立 `.env`，並依 `README` 的說明準備教材資料；沒有第三方教材時，網站仍可啟動，但課本相關內容會是空的。手寫數字的 checkpoint 已包含在 `手寫數字/models/`。
 
+## Function Calling（工具呼叫）
+
+文字聊天（`/api/chat`）已改為真正的 OpenAI Function Calling：
+
+- `文字聊天/function_calling.py`：定義 `search_knowledge_base` 與 `web_search` 兩個 tools，模型自行決定呼叫哪一個。
+- 第一次呼叫模型 → 執行 tool_calls → 把結果用 `role="tool"` 送回 → 第二次呼叫產生最終回答。
+- 本地知識庫優先；本地查無結果才使用網路搜尋；沒有工具結果時系統提示禁止編造事實。
+- 需要 `openai` 官方 SDK（已加入 `requirements.txt`）。
+- 可用 `AI_TOOL_MODEL` 指定支援 tools 的模型；留空沿用 `AI_MODEL`。
+- 若供應商不支援 tools，會明確退回舊的 `rag.ask()`，不會中斷聊天。
+
 ## 授權與第三方資料
 
 已盤點 Git 追蹤內容：

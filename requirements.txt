@@ -27,3 +27,6 @@ matplotlib>=3.8
 
 # Render／正式部署的 WSGI 伺服器（本機 python app.py 不需要）
 gunicorn>=21.2
+
+# Function Calling（OpenAI 官方 SDK；華為 MaaS 為 OpenAI 相容介面）
+openai>=1.40

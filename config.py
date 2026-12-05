@@ -23,6 +23,8 @@ AI_BASE_URL = os.getenv(
     "https://api.modelarts-maas.com/openai/v1/chat/completions",
 )
 AI_MODEL = os.getenv("AI_MODEL", "glm-5.3")
+# Function Calling 可指定另一個支援 tools 的模型；留空則沿用 AI_MODEL。
+AI_TOOL_MODEL = os.getenv("AI_TOOL_MODEL", "").strip()
 # 聊天「詢問 AI 這張圖／繼續追問」用的視覺模型。若下方 MAAS_* 已設定，
 # /api/chat 的圖片訊息會優先使用 MAAS_VISION_MODEL；留空且未設定 MaaS 時，
 # 才退回 AI_MODEL（若它支援視覺）。拍照解題固定使用 MAAS_*。

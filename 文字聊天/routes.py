@@ -11,7 +11,7 @@ import i18n
 import zh
 from 圖像識別 import vision as maas_vision
 
-from . import ai, export_docx, message_store, rag
+from . import ai, export_docx, function_calling, message_store, rag
 from .context import chat_context_block
 from .localization import loc_context
 from .persona import RESPONSE_STYLE, STUDENT_PERSONA
@@ -286,33 +286,40 @@ def api_chat():
             "message_id": mid,
         })
 
-    # 檢索時把「目前確認的題目」一起當關鍵字，回答才不會換題；
-    # 但實際送給模型的使用者訊息仍是學生這一句（追問）。
-    search_query = message
-    if ctx_block:
-        search_query = (((qctx or {}).get("text") or "") + "\n" + message).strip()
-    result = rag.ask(search_query, system_base, history=history, user_message=message,
-                     loc_text=loc_context(data), lang=lang)
+    # 真正的 function calling：模型自行決定呼叫 search_knowledge_base 或 web_search。
+    # qctx 的內容已在 system_base 內；模型會依目前對話決定工具查詢字。
+    result = function_calling.answer(
+        system_base=system_base,
+        user_message=message,
+        history=history,
+        loc_text=loc_context(data),
+        lang=lang,
+    )
     if result.get("error"):
         return _err(result["error"])
 
-    used = "knowledge_base" if result["used_knowledge"] else ("web" if result["used_web_search"] else "none")
+    used = "knowledge_base" if result.get("used_knowledge") else (
+        "web" if result.get("used_web_search") else "none")
     mid = _save_answer(
         "chat", result["reply"], message,
-        {"sources": result["sources"], "used": used,
-         "used_knowledge": result["used_knowledge"],
-         "used_web_search": result["used_web_search"]},
+        {"sources": result.get("sources") or [], "used": used,
+         "used_knowledge": bool(result.get("used_knowledge")),
+         "used_web_search": bool(result.get("used_web_search")),
+         "tool_trace": result.get("tool_trace") or [],
+         "tool_fallback": result.get("tool_fallback") or ""},
         conversation_id,
     )
     _record_learning(data, role, "chat", message, result["reply"], used, mid, lang)
     return _ok({
         "reply": result["reply"],
-        "sources": result["sources"],
+        "sources": result.get("sources") or [],
         "used": used,
         "notice": notice,
         "message_id": mid,
         "question_context_used": bool(ctx_block),
-        "used_knowledge": result["used_knowledge"],
-        "knowledge_count": result["knowledge_count"],
-        "used_web_search": result["used_web_search"],
+        "used_knowledge": bool(result.get("used_knowledge")),
+        "knowledge_count": int(result.get("knowledge_count") or 0),
+        "used_web_search": bool(result.get("used_web_search")),
+        "tool_trace": result.get("tool_trace") or [],
+        "tool_fallback": result.get("tool_fallback") or "",
     })
