@@ -267,7 +267,7 @@ h1, h2, h3, .brand-text { font-family: var(--font-sans); }
 .chat-box {
   border-color: var(--c-border); border-radius: 14px;
   background: var(--c-surface); box-shadow: var(--shadow-md);
-  min-height: 610px; max-height: calc(100vh - 244px);
+  min-height: 530px; max-height: calc(100vh - 244px);
 }
 .chat-head {
   padding: 16px 18px; border-bottom-color: var(--c-border);
@@ -484,4 +484,28 @@ h1, h2, h3, .brand-text { font-family: var(--font-sans); }
 }
 @media (max-width: 520px) {
   .chat-log { min-height: 150px; }
+}
+
+/* ---------- 對話框下方：搜尋模式切換 ---------- */
+.search-mode-row {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
+  padding: 0 14px 11px; background: var(--c-surface);
+}
+.search-mode-label {
+  margin-right: 2px; color: var(--c-text-muted);
+  font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
+.search-mode-btn {
+  min-height: 30px; padding: 4px 10px; border: 1px solid var(--c-border);
+  border-radius: 999px; background: var(--c-bg-soft); color: var(--c-text-muted);
+  font-size: .7rem; font-weight: 700;
+}
+.search-mode-btn:hover { color: var(--c-blue-text); border-color: #B9C9D8; background: var(--c-blue-soft); }
+.search-mode-btn.active {
+  color: var(--c-action-ink); background: var(--c-action); border-color: var(--c-action);
+}
+@media (max-width: 520px) {
+  .search-mode-row { padding: 0 9px 9px; gap: 4px; }
+  .search-mode-label { width: 100%; margin: 0 0 1px; font-size: .62rem; }
+  .search-mode-btn { min-height: 28px; padding: 3px 8px; font-size: .66rem; }
 }

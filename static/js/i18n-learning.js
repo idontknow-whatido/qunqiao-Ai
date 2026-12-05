@@ -148,6 +148,35 @@
     "learn.kind.photo": "拍照解题"
   });
 
+
+  add('en', {
+    "search.mode": "Search mode",
+    "search.auto": "Auto",
+    "search.local": "Local KB",
+    "search.web": "Web",
+    "search.autoHint": "Model decides: local first, web only when needed",
+    "search.localHint": "Only the local textbook and question bank",
+    "search.webHint": "Search the live web"
+  });
+  add('zh-TW', {
+    "search.mode": "搜尋模式",
+    "search.auto": "自動",
+    "search.local": "本地知識庫",
+    "search.web": "聯網搜尋",
+    "search.autoHint": "由模型決定：優先本地，需要時才聯網",
+    "search.localHint": "只查本地課本與題庫",
+    "search.webHint": "使用即時網路搜尋"
+  });
+  add('zh', {
+    "search.mode": "搜索模式",
+    "search.auto": "自动",
+    "search.local": "本地知识库",
+    "search.web": "联网搜索",
+    "search.autoHint": "由模型决定：优先本地，需要时才联网",
+    "search.localHint": "只查本地课本与题库",
+    "search.webHint": "使用实时网络搜索"
+  });
+
   window.I18N_DICT = dict;
   if (window.I18N && window.I18N.applyLang) {
     window.I18N.applyLang();

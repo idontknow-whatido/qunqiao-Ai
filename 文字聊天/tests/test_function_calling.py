@@ -89,6 +89,29 @@ class FunctionCallingTests(unittest.TestCase):
         self.assertFalse(result["used_knowledge"])
         self.assertEqual(result["sources"][0]["url"], "https://example.test")
 
+
+    def test_search_modes_limit_tools(self):
+        local = {t["function"]["name"] for t in function_calling.tools_for_mode("local")}
+        web = {t["function"]["name"] for t in function_calling.tools_for_mode("web")}
+        auto = {t["function"]["name"] for t in function_calling.tools_for_mode("auto")}
+        self.assertEqual(local, {"search_knowledge_base"})
+        self.assertEqual(web, {"web_search"})
+        self.assertEqual(auto, {"search_knowledge_base", "web_search"})
+        self.assertIn("本地知識庫", function_calling.mode_rule("local"))
+        self.assertIn("聯網搜尋", function_calling.mode_rule("web"))
+
+    def test_local_mode_passes_only_knowledge_tool_to_model(self):
+        response = _FakeResponse(_FakeMessage(content="本地沒有資料。"))
+        seen = {}
+        def fake_create(client, messages, model, temperature, max_tokens, tools=None):
+            seen["tools"] = [t["function"]["name"] for t in (tools or [])]
+            return response
+        with mock.patch.object(function_calling, "_client", return_value=object()),                 mock.patch.object(function_calling, "_create", side_effect=fake_create),                 mock.patch("config.AI_API_KEY", "test"),                 mock.patch("config.AI_MODEL", "test-model"),                 mock.patch("config.AI_TOOL_MODEL", ""):
+            result = function_calling.answer("你是助手。", "今天天氣", search_mode="local", lang="zh-TW")
+        self.assertNotIn("error", result)
+        self.assertEqual(seen["tools"], ["search_knowledge_base"])
+        self.assertEqual(result["search_mode"], "local")
+
     def test_no_tool_call_returns_text(self):
         response = _FakeResponse(_FakeMessage(content="這是一般性回答。"))
         with mock.patch.object(function_calling, "_client", return_value=object()), \

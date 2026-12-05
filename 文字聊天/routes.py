@@ -122,6 +122,9 @@ def api_chat():
     doc_id = _text(data.get("doc_id"))
     conversation_id = _text(data.get("conversation_id"))
     doc_selection = data.get("doc_selection")
+    search_mode = _text(data.get("search_mode")) or "auto"
+    if search_mode not in ("auto", "local", "web"):
+        search_mode = "auto"
 
     if not message and not image:
         return _err("Please enter a message.")
@@ -294,6 +297,7 @@ def api_chat():
         history=history,
         loc_text=loc_context(data),
         lang=lang,
+        search_mode=search_mode,
     )
     if result.get("error"):
         return _err(result["error"])
@@ -322,4 +326,5 @@ def api_chat():
         "used_web_search": bool(result.get("used_web_search")),
         "tool_trace": result.get("tool_trace") or [],
         "tool_fallback": result.get("tool_fallback") or "",
+        "search_mode": result.get("search_mode") or search_mode,
     })

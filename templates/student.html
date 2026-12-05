@@ -103,6 +103,12 @@
         <svg class="icon" viewBox="0 0 24 24"><path d="M22 2 11 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2 15 22l-4-9-9-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
       </button>
     </form>
+    <div class="search-mode-row" id="search-mode" role="group" aria-label="Search mode" data-i18n-aria="search.mode">
+      <span class="search-mode-label" data-i18n="search.mode">Search mode</span>
+      <button class="search-mode-btn active" type="button" data-search-mode="auto" aria-pressed="true" data-i18n="search.auto" data-i18n-title="search.autoHint" title="Model decides: local first, web only when needed">Auto</button>
+      <button class="search-mode-btn" type="button" data-search-mode="local" aria-pressed="false" data-i18n="search.local" data-i18n-title="search.localHint" title="Only the local textbook and question bank">Local KB</button>
+      <button class="search-mode-btn" type="button" data-search-mode="web" aria-pressed="false" data-i18n="search.web" data-i18n-title="search.webHint" title="Search the live web">Web</button>
+    </div>
     <input type="file" id="doc-input" accept=".pdf,.docx,.pptx,.xlsx" hidden>
     <input type="file" id="camera-input" accept="image/*" capture="environment" hidden>
     <input type="file" id="gallery-input" accept="image/jpeg,image/png,image/webp" hidden>

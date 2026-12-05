@@ -86,6 +86,40 @@ TOOLS: List[Dict[str, Any]] = [
     },
 ]
 
+SEARCH_MODES = {"auto", "local", "web"}
+
+
+def tools_for_mode(search_mode: str) -> List[Dict[str, Any]]:
+    """依前端選擇限制可用工具。
+
+    auto  = 模型自行決定（預設）
+    local = 只給本地知識庫，不允許聯網
+    web   = 只給網路搜尋
+    """
+    mode = search_mode if search_mode in SEARCH_MODES else "auto"
+    if mode == "local":
+        return [TOOLS[0]]
+    if mode == "web":
+        return [TOOLS[1]]
+    return TOOLS
+
+
+def mode_rule(search_mode: str) -> str:
+    mode = search_mode if search_mode in SEARCH_MODES else "auto"
+    if mode == "local":
+        return (
+            "\n【本次模式：本地知識庫】學生選擇只使用本地知識庫。"
+            "你只能呼叫 search_knowledge_base；不得使用網路搜尋。"
+            "若本地查無資料，請誠實說明，不要編造。"
+        )
+    if mode == "web":
+        return (
+            "\n【本次模式：聯網搜尋】學生選擇使用網路搜尋。"
+            "請使用 web_search 取得外部資料；不要假裝使用本地知識庫。"
+        )
+    return "\n【本次模式：自動】依上方工具規則自行判斷。"
+
+
 TOOL_RULES = """
 【工具使用規則（必須遵守）】
 1. 先呼叫 search_knowledge_base，檢索本地課本／題庫／知識點。這是第一優先。
@@ -223,11 +257,11 @@ def _execute_tool_call(tool_call) -> Tuple[str, Dict[str, Any], List[Dict[str, A
 
 
 def _create(client: openai.OpenAI, messages: List[Dict[str, Any]], model: str,
-            temperature: float, max_tokens: int):
+            temperature: float, max_tokens: int, tools: Optional[List[Dict[str, Any]]] = None):
     kwargs: Dict[str, Any] = {
         "model": model,
         "messages": messages,
-        "tools": TOOLS,
+        "tools": tools or TOOLS,
         "tool_choice": "auto",
         "temperature": temperature,
         "max_tokens": max_tokens,
@@ -259,8 +293,11 @@ def _fallback_rag(user_message: str, system_base: str, history: Optional[List[Di
 
 def answer(system_base: str, user_message: str, history: Optional[List[Dict[str, Any]]] = None,
            loc_text: str = "", lang: str = "en", temperature: Optional[float] = None,
-           model: Optional[str] = None) -> Dict[str, Any]:
-    """執行 function calling 對話，回傳與 rag.ask 相容的結果 dict。"""
+           model: Optional[str] = None, search_mode: str = "auto") -> Dict[str, Any]:
+    """執行 function calling 對話，回傳與 rag.ask 相容的結果 dict。
+
+    search_mode: auto（模型決定）／local（只用本地知識庫）／web（只用網路搜尋）。
+    """
     import config
 
     if not config.AI_API_KEY:
@@ -271,8 +308,10 @@ def answer(system_base: str, user_message: str, history: Optional[List[Dict[str,
     selected_model = model or config.AI_TOOL_MODEL or config.AI_MODEL
     temp = config.AI_TEMPERATURE if temperature is None else temperature
     max_tokens = int(config.AI_MAX_TOKENS or 2000)
+    mode = search_mode if search_mode in SEARCH_MODES else "auto"
+    tools = tools_for_mode(mode)
 
-    system = system_base + "\n\n" + TOOL_RULES
+    system = system_base + "\n\n" + TOOL_RULES + mode_rule(mode)
     if loc_text:
         system += "\n" + loc_text
     if lang and i18n.is_supported(lang):
@@ -300,12 +339,14 @@ def answer(system_base: str, user_message: str, history: Optional[List[Dict[str,
         return {"error": str(exc)}
 
     try:
-        response = _create(client, messages, selected_model, temp, max_tokens)
+        response = _create(client, messages, selected_model, temp, max_tokens, tools)
     except openai.BadRequestError as exc:
         detail = str(exc)
         lower = detail.lower()
         # 有些 OpenAI 相容供應商尚未支援 tools；明確退回舊流程，不要讓聊天中斷。
         if "tool" in lower or "function" in lower:
+            if mode != "auto":
+                return {"error": "目前模型不支援工具呼叫，無法套用「%s」模式；請改用自動模式或更換 AI_TOOL_MODEL。" % mode}
             log.warning("tools unsupported by provider; falling back to rag.ask: %s", detail[:200])
             return _fallback_rag(user_message, system_base, history, loc_text, lang,
                                  temperature, model, "tools_not_supported")
@@ -337,6 +378,7 @@ def answer(system_base: str, user_message: str, history: Optional[List[Dict[str,
                 "knowledge_count": knowledge_count,
                 "used_web_search": used_web,
                 "tool_trace": trace,
+                "search_mode": mode,
             }
 
         # 把模型的 assistant tool_calls 原樣加回上下文。
@@ -374,7 +416,7 @@ def answer(system_base: str, user_message: str, history: Optional[List[Dict[str,
             })
 
         try:
-            response = _create(client, messages, selected_model, temp, max_tokens)
+            response = _create(client, messages, selected_model, temp, max_tokens, tools)
         except openai.APITimeoutError:
             return {"error": "AI 服務回應逾時，請稍後再試。"}
         except openai.APIConnectionError:

@@ -519,6 +519,9 @@
         message: value, history: history, role: ROLE,
         loc: getLoc(), lang: uiLang(), image: imageForMessage || null,
       };
+      if (window.JunqiaoSearchMode && typeof window.JunqiaoSearchMode.get === 'function') {
+        payload.search_mode = window.JunqiaoSearchMode.get();
+      }
       // 文件閱讀：帶上目前對話的文件與（一次性的）選取段落。
       if (window.JunqiaoDoc && window.JunqiaoDoc.takeChatPayload) {
         Object.assign(payload, window.JunqiaoDoc.takeChatPayload());

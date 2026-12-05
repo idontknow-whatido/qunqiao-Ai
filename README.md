@@ -147,6 +147,7 @@ python -m unittest discover -s 文字聊天/tests -p "test_*.py" -v
 - 本地知識庫優先；本地查無結果才使用網路搜尋；沒有工具結果時系統提示禁止編造事實。
 - 需要 `openai` 官方 SDK（已加入 `requirements.txt`）。
 - 可用 `AI_TOOL_MODEL` 指定支援 tools 的模型；留空沿用 `AI_MODEL`。
+- 學生對話框下方有「自動／本地知識庫／聯網搜尋」切換；前端以 `search_mode` 傳給 `/api/chat`，後端限制可用 tools。
 - 若供應商不支援 tools，會明確退回舊的 `rag.ask()`，不會中斷聊天。
 
 ## 授權與第三方資料
